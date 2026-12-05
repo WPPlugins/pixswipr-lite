@@ -1,0 +1,1264 @@
+# Copyright (C) 2026 Walter Pinem
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: PixSwipr Lite: Before After Image Slider & Gallery 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pixswipr-lite\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T07:27:04+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: pixswipr-lite\n"
+
+#. Plugin Name of the plugin
+#: pixswipr-lite.php
+msgid "PixSwipr Lite: Before After Image Slider & Gallery"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: pixswipr-lite.php
+msgid "https://www.onlinestorekit.com/pixswipr/"
+msgstr ""
+
+#. Description of the plugin
+#: pixswipr-lite.php
+msgid "Before and after image comparison sliders for WordPress. Draggable two-image comparisons, galleries, custom labels and styles."
+msgstr ""
+
+#. Author of the plugin
+#: pixswipr-lite.php
+msgid "Walter Pinem"
+msgstr ""
+
+#. Author URI of the plugin
+#: pixswipr-lite.php
+msgid "https://walterpinem.com/"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:118
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:119
+msgid "Request failed. Please try again."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:120
+msgid "No matching content found."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:121
+msgid "Searching…"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:122
+msgid "Select Image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:123
+msgid "Use this image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:124
+#: includes/admin/class-pixswipr-lite-metabox.php:249
+msgid "Before Image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:125
+#: includes/admin/class-pixswipr-lite-metabox.php:290
+msgid "After Image"
+msgstr ""
+
+#. translators: 1: plugin name, 2: review link.
+#: includes/admin/class-pixswipr-lite-admin.php:143
+#, php-format
+msgid "Enjoyed %1$s? A %2$s helps others find it."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-admin.php:145
+msgid "review on WordPress.org"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:78
+msgid "Slider Settings"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:88
+msgid "Shortcode"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:112
+msgid "Basic"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:116
+msgid "Slider Info"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:120
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:234
+msgid "Image Configuration"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:257
+#: includes/admin/class-pixswipr-lite-metabox.php:298
+msgid "Upload"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:259
+#: includes/admin/class-pixswipr-lite-metabox.php:300
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:264
+#: includes/admin/class-pixswipr-lite-metabox.php:305
+msgid "Alt Text"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:267
+msgid "Describe the before image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:271
+#: includes/admin/class-pixswipr-lite-metabox.php:312
+msgid "Open Link In"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:273
+#: includes/admin/class-pixswipr-lite-metabox.php:314
+msgid "Slider default"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:274
+#: includes/admin/class-pixswipr-lite-metabox.php:315
+msgid "New tab"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:275
+#: includes/admin/class-pixswipr-lite-metabox.php:316
+msgid "Same tab"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:308
+msgid "Describe the after image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:369
+msgid "These two images are different shapes, so they cannot fill the same frame exactly. \"Mismatched Image Shapes\" on the Slider Info tab decides what happens. By default the after image is cropped to match."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:419
+msgid "Link URL"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:434
+msgid "Search your content, or paste a URL"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:434
+#: includes/admin/class-pixswipr-lite-metabox.php:550
+msgid "https://example.com"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:438
+msgid "Clear link"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:457
+msgid "Type to search your site, or paste an external URL."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:458
+msgid "Paste the URL this image should link to."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:474
+msgid "Display Settings"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:478
+msgid "Orientation"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:481
+#: includes/admin/partials/settings-page.php:152
+msgid "Horizontal"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:484
+#: includes/admin/partials/settings-page.php:153
+msgid "Vertical"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:489
+msgid "Mismatched Image Shapes"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:492
+msgid "Crop to match the before image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:495
+msgid "Fit both, with bars"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:498
+msgid "Leave them as they are"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:501
+msgid "Only applies when the two images are different shapes. A comparison needs both pictures to fill the same area, so cropping is the default. Fitting keeps every pixel but the images no longer line up."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:506
+msgid "Template Style"
+msgstr ""
+
+#. translators: %d: template style number.
+#: includes/admin/class-pixswipr-lite-metabox.php:513
+#: includes/admin/partials/settings-page.php:141
+#, php-format
+msgid "Style %d"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:524
+msgid "Three handle and label designs. Every style supports both orientations."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:529
+msgid "Slider Information"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:532
+msgid "Title"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:534
+msgid "Optional title shown above the slider"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:537
+msgid "Description"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:539
+msgid "Optional description shown above the slider"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:543
+msgid "Read More Text"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:545
+#: includes/admin/class-pixswipr-lite-tools.php:265
+msgid "Read More"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:548
+msgid "Read More Link"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:554
+msgid "Link Target"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:557
+msgid "Same Window"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:560
+msgid "New Tab"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:567
+msgid "Slider Info Styling Options"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:569
+msgid "Title Styling"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:572
+#: includes/admin/class-pixswipr-lite-metabox.php:606
+#: includes/admin/class-pixswipr-lite-metabox.php:664
+msgid "Font Size"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:575
+#: includes/admin/class-pixswipr-lite-metabox.php:684
+msgid "e.g., 24px"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:578
+#: includes/admin/class-pixswipr-lite-metabox.php:611
+msgid "Text Alignment"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:581
+#: includes/admin/class-pixswipr-lite-metabox.php:614
+#: includes/admin/class-pixswipr-lite-metabox.php:697
+#: includes/admin/class-pixswipr-lite-metabox.php:824
+msgid "Default"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:584
+#: includes/admin/class-pixswipr-lite-metabox.php:617
+#: includes/admin/class-pixswipr-lite-metabox.php:700
+#: includes/admin/class-pixswipr-lite-metabox.php:827
+msgid "Left"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:587
+#: includes/admin/class-pixswipr-lite-metabox.php:620
+#: includes/admin/class-pixswipr-lite-metabox.php:703
+#: includes/admin/class-pixswipr-lite-metabox.php:830
+msgid "Center"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:590
+#: includes/admin/class-pixswipr-lite-metabox.php:623
+#: includes/admin/class-pixswipr-lite-metabox.php:706
+#: includes/admin/class-pixswipr-lite-metabox.php:833
+msgid "Right"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:597
+#: includes/admin/class-pixswipr-lite-metabox.php:630
+#: includes/admin/class-pixswipr-lite-metabox.php:639
+msgid "Text Color"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:603
+msgid "Description Styling"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:608
+msgid "e.g., 16px"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:636
+msgid "Button Styling"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:644
+msgid "Text Hover Color"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:651
+msgid "Background Color"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:656
+msgid "Hover Background"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:666
+msgid "e.g., 14px"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:669
+msgid "Border Radius"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:672
+msgid "e.g., 4px"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:677
+msgid "Padding (Top/Bottom)"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:679
+msgid "e.g., 12px"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:682
+msgid "Padding (Left/Right)"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:689
+msgid "Button Width"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:691
+msgid "e.g., auto, 100%, 200px"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:694
+msgid "Button Alignment"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:723
+msgid "Slider Behavior"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:727
+msgid "Default Offset"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:730
+msgid "0 = left, 0.5 = center, 1 = right"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:736
+msgid "Before Label"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:738
+#: templates/styles/style-01.php:48
+#: templates/styles/style-01.php:54
+msgid "Before"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:741
+msgid "After Label"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:743
+#: templates/styles/style-01.php:49
+#: templates/styles/style-01.php:55
+msgid "After"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:751
+msgid "Move on Hover"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:752
+msgid "Move slider handle on mouse hover"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:755
+msgid "Click to Move"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:756
+msgid "Click anywhere to reposition handle"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:759
+msgid "Image Links in New Tab"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:760
+msgid "Open the before/after image links in a new browser tab"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:763
+msgid "Show Overlay"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:764
+msgid "Show the two labels, and the overlay color on hover"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:767
+msgid "Fullscreen Button"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:768
+msgid "Enable fullscreen mode"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:771
+msgid "Disable Handle"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:772
+msgid "Hide the slider handle"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:775
+msgid "Skip Lazy Load"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:776
+msgid "Disable lazy loading for images"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:807
+msgid "Styling Options"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:811
+msgid "Slider Width"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:813
+msgid "e.g., 100% or 600px"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:816
+msgid "Slider Height"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:818
+msgid "e.g., 400px (empty = natural)"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:821
+msgid "Alignment"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:841
+msgid "Handle Color"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:846
+msgid "Overlay Color"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:854
+msgid "Handle Size"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:857
+msgid "Diameter of the drag handle, 16 to 120px. Empty uses the style default."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:860
+msgid "Divider Thickness"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:863
+msgid "Thickness of the line running from the handle, 1 to 20px."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:869
+msgid "Label Position"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:871
+msgid "Over the image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:872
+msgid "Below the image"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:874
+msgid "Below the image keeps the labels readable on busy photos. Needs \"Show Overlay\" on."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:880
+msgid "Overlay Opacity"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:893
+msgid "Before Label Background"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:898
+msgid "After Label Background"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:906
+msgid "Before Label Text Color"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:911
+msgid "After Label Text Color"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:931
+msgid "Copy & Paste"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:934
+msgid "Copy Shortcode"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-metabox.php:939
+msgid "Save the slider to generate shortcode."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:46
+msgid "Transform your WooCommerce store with seamless WhatsApp integration. Enable customers to order products instantly via WhatsApp with enhanced features."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:54
+msgid "Make your audience contact you directly and easily on WhatsApp with a single click."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:61
+msgid "Manual bank transfer payment methods for Indonesian banks and e-wallets. Zero transaction fees, money straight into your own account, live in five minutes, no gateway registration required."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:69
+msgid "Display customizable external marketplace buttons on WooCommerce product pages. Add URLs to Amazon, eBay, Shopee, Tokopedia, and 15+ other marketplaces."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:77
+msgid "Easily build your own micro landing page showing all the links you want to share to engage your audience. Use your own brand, link it anywhere."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:85
+msgid "Interactive image hotspots for WordPress. Draw polygon, circle and rectangle regions over any image and attach content, links or WooCommerce products to them."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:133
+msgid "More from Online Store Kit"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:135
+msgid "Other plugins built by the same author, for stores and sites that need a little more."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:185
+msgid "Active"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:187
+msgid "Installed"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:198
+msgid "Running on this site"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:202
+msgid "View in Plugins"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:206
+#: includes/admin/class-pixswipr-lite-more-plugins.php:211
+msgid "Get plugin"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-more-plugins.php:218
+#: includes/admin/class-pixswipr-lite-more-plugins.php:222
+msgid "Learn more"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-settings.php:98
+#: includes/admin/class-pixswipr-lite-settings.php:99
+#: includes/admin/partials/settings-page.php:335
+msgid "PixSwipr"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-settings.php:114
+#: includes/admin/class-pixswipr-lite-settings.php:115
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-settings.php:125
+#: includes/admin/class-pixswipr-lite-settings.php:126
+#: includes/core/class-pixswipr-lite-cpt.php:32
+msgid "All Sliders"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-settings.php:135
+#: includes/admin/class-pixswipr-lite-settings.php:136
+#: includes/core/class-pixswipr-lite-cpt.php:33
+msgid "Add New Slider"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-settings.php:145
+#: includes/admin/class-pixswipr-lite-settings.php:146
+#: includes/core/class-pixswipr-lite-taxonomy.php:26
+msgid "Categories"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-tools.php:161
+msgid "You are not allowed to migrate sliders."
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-tools.php:223
+msgid "Migrated slider"
+msgstr ""
+
+#: includes/admin/class-pixswipr-lite-tools.php:344
+msgid "No BEAF sliders left to migrate."
+msgstr ""
+
+#. translators: %d: number of migrated sliders.
+#: includes/admin/class-pixswipr-lite-tools.php:347
+#, php-format
+msgid "%d BEAF slider migrated as a draft."
+msgid_plural "%d BEAF sliders migrated as drafts."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of sliders that could not be migrated.
+#: includes/admin/class-pixswipr-lite-tools.php:352
+#, php-format
+msgid "%d BEAF slider was skipped, because its before and after picture could not both be found."
+msgid_plural "%d BEAF sliders were skipped, because their before and after pictures could not both be found."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/partials/settings-page.php:22
+msgid "Welcome"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:23
+msgid "General"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:24
+msgid "Tools"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:25
+#: includes/admin/partials/settings-page.php:305
+msgid "Support"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:26
+msgid "Go Pro"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:27
+msgid "More Plugins"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:41
+msgid "PixSwipr Settings"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:42
+msgid "Configure your before-after comparison sliders"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:59
+msgid "Settings saved."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:64
+msgid "PixSwipr settings sections"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:84
+msgid "Quick Start"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:87
+msgid "Thank you for using PixSwipr Lite. Your first slider is five steps away:"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:89
+msgid "Go to PixSwipr → Add New Slider"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:90
+msgid "Upload your before and after images"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:91
+msgid "Configure your slider settings"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:92
+msgid "Copy the generated shortcode"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:93
+msgid "Paste it anywhere on your site."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:97
+msgid "Create your first slider"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:106
+msgid "Ways to Use PixSwipr"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:110
+msgid "Shortcode: works in any editor or builder"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:111
+msgid "Gutenberg: insert the PixSwipr Slider block"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:112
+msgid "Elementor: drop in the PixSwipr widget"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:113
+msgid "Galleries: the pixswipr_gallery shortcode or Gallery block"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:128
+msgid "Default Settings"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:131
+msgid "Defaults for new sliders and galleries. Every slider can override any of this."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:134
+msgid "Default Template Style"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:146
+msgid "The handle and label design new sliders start with."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:150
+msgid "Default Orientation"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:155
+msgid "Which way the comparison handle slides."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:159
+msgid "Default Gallery Columns"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:165
+msgid "Used when a gallery shortcode does not set its own column count."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:169
+#: includes/admin/partials/settings-page.php:202
+#: includes/admin/partials/settings-page.php:236
+msgid "Save Changes"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:177
+msgid "Image Link Sources"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:180
+msgid "Which content the slider link picker can search. Authors can always paste an external URL instead. This only controls what the search offers."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:217
+msgid "Plugin Options"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:229
+msgid "Enable Preloader"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:230
+msgid "Show a loading spinner while a slider prepares itself"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:252
+msgid "Migrate from BEAF"
+msgstr ""
+
+#. translators: %d: number of BEAF sliders found.
+#: includes/admin/partials/settings-page.php:259
+#, php-format
+msgid "Found %d slider created with Ultimate Before After Image Slider & Gallery (BEAF). Migrate it with its pictures, texts, colors and categories. The original is left untouched, and the migrated slider arrives as a draft."
+msgid_plural "Found %d sliders created with Ultimate Before After Image Slider & Gallery (BEAF). Migrate them with their pictures, texts, colors and categories. The originals are left untouched, and every migrated slider arrives as a draft."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of BEAF sliders found.
+#: includes/admin/partials/settings-page.php:272
+#, php-format
+msgid "Migrate %d slider"
+msgid_plural "Migrate %d sliders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/partials/settings-page.php:292
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:295
+msgid "Guides for every feature, from your first slider to page builder integration."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:297
+msgid "View Docs"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:308
+msgid "Stuck on something? Ask in the plugin&#8217;s support forum on WordPress.org."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:310
+msgid "Get Support"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:318
+msgid "FAQ"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:321
+msgid "Quick answers to the questions we hear most often."
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:323
+msgid "View FAQ"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:338
+msgid "PixSwipr is a separate, bigger plugin by the same author. It uses the same sliders, categories and settings, so nothing has to be rebuilt. It adds:"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:340
+msgid "Timeline comparisons: up to ten labeled, dated stages on one scrubber"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:341
+msgid "Synchronized zoom and pan, capped at the image&#8217;s own resolution"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:342
+msgid "A consent notice for clinical and sensitive photo sets"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:343
+msgid "More methods: single-image filter, three-image, and video comparisons"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:344
+msgid "Fade and diagonal comparison modes"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:345
+msgid "All ten template styles, style presets, and per-placement overrides"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:346
+msgid "Filterable galleries, carousels, and a shortcode generator"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:347
+msgid "Watermarks, entrance animation, auto-slide and on-scroll modes"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:348
+msgid "WooCommerce product-page placement"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:349
+msgid "Interaction analytics, JSON import and export, custom CSS and JS"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:350
+msgid "One year of updates and email support"
+msgstr ""
+
+#: includes/admin/partials/settings-page.php:354
+msgid "See everything PixSwipr adds"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:25
+msgctxt "Post Type General Name"
+msgid "PixSwipr Sliders"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:26
+msgctxt "Post Type Singular Name"
+msgid "PixSwipr Slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:27
+msgid "PixSwipr Sliders"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:28
+#: includes/core/class-pixswipr-lite-cpt.php:55
+#: includes/integrations/class-pixswipr-lite-elementor-widget.php:37
+#: assets/js/block.js:17
+#: assets/js/block.js:62
+msgid "PixSwipr Slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:29
+msgid "Slider Archives"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:30
+msgid "Slider Attributes"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:31
+msgid "Parent Slider:"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:34
+msgid "Add New"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:35
+msgid "New Slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:36
+msgid "Edit Slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:37
+msgid "Update Slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:38
+msgid "View Slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:39
+msgid "View Sliders"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:40
+msgid "Search Slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:41
+msgid "Not found"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:42
+msgid "Not found in Trash"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:43
+msgid "Featured Image"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:44
+msgid "Set featured image"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:45
+msgid "Remove featured image"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:46
+msgid "Use as featured image"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:47
+msgid "Insert into slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:48
+msgid "Uploaded to this slider"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:49
+msgid "Sliders list"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:50
+msgid "Sliders list navigation"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:51
+msgid "Filter sliders list"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:56
+msgid "Before After Image Comparison Sliders"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-cpt.php:94
+msgid "Sorry, you are not allowed to view sliders."
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:24
+msgctxt "Taxonomy General Name"
+msgid "Slider Categories"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:25
+msgctxt "Taxonomy Singular Name"
+msgid "Slider Category"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:27
+msgid "All Categories"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:28
+msgid "Parent Category"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:29
+msgid "Parent Category:"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:30
+msgid "New Category Name"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:31
+msgid "Add New Category"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:32
+msgid "Edit Category"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:33
+msgid "Update Category"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:34
+msgid "View Category"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:35
+msgid "Separate categories with commas"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:36
+msgid "Add or remove categories"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:37
+msgid "Choose from the most used"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:38
+msgid "Popular Categories"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:39
+msgid "Search Categories"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:40
+msgid "Not Found"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:41
+msgid "No categories"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:42
+msgid "Categories list"
+msgstr ""
+
+#: includes/core/class-pixswipr-lite-taxonomy.php:43
+msgid "Categories list navigation"
+msgstr ""
+
+#: includes/integrations/class-pixswipr-lite-elementor-widget.php:91
+#: includes/integrations/class-pixswipr-lite-elementor-widget.php:112
+#: assets/js/block.js:46
+#: assets/js/block.js:48
+msgid "Slider"
+msgstr ""
+
+#: includes/integrations/class-pixswipr-lite-elementor-widget.php:104
+#: assets/js/block.js:8
+msgid "Select a slider"
+msgstr ""
+
+#: includes/integrations/class-pixswipr-lite-elementor-widget.php:132
+msgid "Choose a slider in the widget settings."
+msgstr ""
+
+#: includes/public/class-pixswipr-lite-public.php:109
+msgid "Exit full screen"
+msgstr ""
+
+#: includes/public/class-pixswipr-lite-public.php:150
+msgid "No slider ID provided"
+msgstr ""
+
+#: includes/public/class-pixswipr-lite-public.php:159
+#: includes/public/class-pixswipr-lite-public.php:162
+msgid "Invalid slider ID"
+msgstr ""
+
+#: pixswipr-lite.php:108
+msgid "PixSwipr Lite is standing by: PixSwipr is active and serving this site, so nothing is registered twice. Your sliders are shared between the two plugins."
+msgstr ""
+
+#: templates/gallery/basic.php:39
+msgid "No sliders found."
+msgstr ""
+
+#: templates/styles/style-01.php:146
+msgid "Visit link"
+msgstr ""
+
+#: templates/styles/style-01.php:575
+msgid "View Full Screen"
+msgstr ""
+
+#: assets/js/block.js:18
+msgid "Embed a before-after comparison slider."
+msgstr ""
+
+#: assets/js/block.js:21
+#: assets/js/block.js:108
+msgid "before after"
+msgstr ""
+
+#: assets/js/block.js:21
+msgid "comparison"
+msgstr ""
+
+#: assets/js/block.js:21
+msgid "slider"
+msgstr ""
+
+#: assets/js/block.js:64
+msgid "Loading sliders…"
+msgstr ""
+
+#: assets/js/block.js:65
+msgid "Choose which slider to display."
+msgstr ""
+
+#: assets/js/block.js:96
+msgid "All categories"
+msgstr ""
+
+#: assets/js/block.js:104
+msgid "PixSwipr Gallery"
+msgstr ""
+
+#: assets/js/block.js:105
+msgid "Show a grid of comparison sliders."
+msgstr ""
+
+#: assets/js/block.js:108
+msgid "gallery"
+msgstr ""
+
+#: assets/js/block.js:108
+msgid "grid"
+msgstr ""
+
+#: assets/js/block.js:126
+msgid "Gallery"
+msgstr ""
+
+#: assets/js/block.js:128
+msgid "Category"
+msgstr ""
+
+#: assets/js/block.js:136
+msgid "Columns"
+msgstr ""
+
+#: assets/js/block.js:137
+msgid "Leave on \"Site default\" to follow Settings → General."
+msgstr ""
+
+#: assets/js/block.js:140
+msgid "Site default"
+msgstr ""
+
+#: assets/js/block.js:150
+msgid "Maximum sliders"
+msgstr ""
+
+#: assets/js/block.js:151
+msgid "0 shows every slider in the category."
+msgstr ""
+
+#: assets/js/block.js:160
+msgid "Show titles and descriptions"
+msgstr ""

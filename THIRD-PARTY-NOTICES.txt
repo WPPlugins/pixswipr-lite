@@ -1,0 +1,100 @@
+PixSwipr Lite: Third-Party Notices
+===============================================================================
+
+PixSwipr Lite bundles two open-source libraries and contains code derived from a
+third project. Their licenses are reproduced or referenced below so the copyright
+notices travel with every redistribution.
+
+Each of them keeps its own license. PixSwipr Lite itself is GPL-2.0-or-later
+(LICENSE.txt); these components are separately licensed as stated below and
+remain compatible with it.
+
+Nothing in this plugin is minified: the files under assets/ are the sources.
+This plugin maintains its own copies of the two libraries.
+
+-------------------------------------------------------------------------------
+1. TwentyTwenty: MIT (per upstream README) / ISC (per upstream LICENSE.md)
+   https://github.com/zurb/twentytwenty
+   Files: assets/js/jquery.twentytwenty.js and the .twentytwenty-* rules in
+   assets/css/frontend.css, MODIFIED for PixSwipr Lite
+   (wrapper classes, click-to-move and hover-move options, per-slider labels,
+   layer-based clipping, keyboard support; not upstream's build)
+-------------------------------------------------------------------------------
+
+The upstream repository's README states the MIT License while its LICENSE.md
+carries the ISC License. Both are permissive and GPL-compatible; both are
+reproduced here.
+
+MIT License
+
+Copyright (c) 2018 ZURB, inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ISC License
+
+Copyright (c) 2018 ZURB, inc.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+-------------------------------------------------------------------------------
+2. DOM.event.move 2.0.0 (jquery.event.move): WTFPL
+   https://github.com/stephband/jquery.event.move
+   File: assets/js/jquery.event.move.js (its code unmodified, a license header
+   added)
+-------------------------------------------------------------------------------
+
+Copyright (c) Stephen Band. Licensed under the WTFPL, as declared in the
+upstream package.json. The license text, verbatim:
+
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+                    Version 2, December 2004
+
+ Copyright (C) 2004 Sam Hocevar <sam@hocevar.net>
+
+ Everyone is permitted to copy and distribute verbatim or modified
+ copies of this license document, and changing it is allowed as long
+ as the name is changed.
+
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. You just DO WHAT THE FUCK YOU WANT TO.
+
+-------------------------------------------------------------------------------
+3. Ultimate Before After Image Slider & Gallery - BEAF: GPLv2 or later
+   https://wordpress.org/plugins/beaf-before-and-after-gallery/
+   Files: parts of assets/css/frontend.css (the three handle and label designs,
+   the fullscreen popup and its button, the preloader, the slider info) and a
+   few lines of assets/js/jquery.twentytwenty.js, MODIFIED for PixSwipr Lite
+-------------------------------------------------------------------------------
+
+Copyright (c) Themefic. Licensed under the GNU General Public License, version 2
+or later. The text of the GNU General Public License is in LICENSE.txt. PixSwipr
+Lite is not affiliated with Themefic.

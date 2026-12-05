@@ -1,0 +1,1722 @@
+/**
+ * PixSwipr Admin Styles - Modern Tabbed UI
+ */
+
+/*
+ * Online Store Kit brand tokens — colors and sizes of the settings screen.
+ * The hero yellow (#ffd957) is a background/decoration colour only: it sits
+ * around 1.5:1 on white, so text and icons use the bronzed gold
+ * (--pixswipr-brand-deep) or ink instead.
+ */
+:root {
+	/* Brand */
+	--pixswipr-brand: #ffd957;
+	--pixswipr-brand-strong: #f7c531;
+	--pixswipr-brand-deep: #a97c07;
+	--pixswipr-brand-soft: #fff8e2;
+	--pixswipr-brand-tint: #fffcf0;
+	--pixswipr-brand-ring: rgba(247, 197, 49, 0.40);
+
+	/* Ink */
+	--pixswipr-ink: #262e33;
+	--pixswipr-ink-hover: #364149;
+
+	/* Legacy aliases used throughout this sheet */
+	--pixswipr-primary: #a97c07;
+	--pixswipr-primary-dark: #8a6606;
+	--pixswipr-primary-light: #f7c531;
+	--pixswipr-secondary: #262e33;
+	--pixswipr-success: #2f9e79;
+	--pixswipr-success-soft: #e8f6f1;
+	--pixswipr-info: #2f6fed;
+	--pixswipr-info-soft: #eef3fe;
+	--pixswipr-info-line: #cbdcfb;
+	--pixswipr-warning: #c47f04;
+	--pixswipr-warning-soft: #fdf4e3;
+	--pixswipr-warning-line: #f3ddab;
+	--pixswipr-danger: #d9482c;
+	--pixswipr-danger-soft: #fdeee9;
+	--pixswipr-danger-line: #f6c9bd;
+	--pixswipr-light: #faf8f4;
+	--pixswipr-lighter: #ffffff;
+	--pixswipr-border: #e7e4dc;
+	/* House tokens adopted with the upload-field standard (canonical OSKIT values). */
+	--pixswipr-canvas-soft: #f4f1ea;
+	--pixswipr-line-strong: #d5d1c6;
+	--pixswipr-success-line: #bfe5d8;
+	--pixswipr-shadow: rgba(38, 46, 51, 0.08);
+	--pixswipr-text: #262e33;
+	--pixswipr-text-muted: #6b7280;
+	--pixswipr-radius: 12px;
+	--pixswipr-radius-sm: 8px;
+
+	/* Composites */
+	--pixswipr-gradient-brand: linear-gradient(135deg, #ffd957 0%, #f7bd2e 100%);
+	--pixswipr-gradient-ink: linear-gradient(135deg, #313b41 0%, #1c2327 100%);
+	--pixswipr-shadow-lg: 0 12px 30px rgba(169, 124, 7, 0.20);
+	--pixswipr-shadow-ink: 0 4px 14px rgba(38, 46, 51, 0.24);
+}
+
+/* ==========================================================================
+   Post Type Edit Screen
+   ========================================================================== */
+
+/* Make title field more prominent */
+.post-type-pixswipr_slider #titlewrap input#title {
+	font-size: 20px;
+	padding: 12px 14px;
+	border: 2px solid var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius-sm);
+	transition: all 0.3s ease;
+}
+
+.post-type-pixswipr_slider #titlewrap input#title:focus {
+	border-color: var(--pixswipr-brand-strong);
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+	outline: none;
+}
+
+/* ==========================================================================
+   Metabox Container
+   ========================================================================== */
+
+.post-type-pixswipr_slider .postbox {
+	border: none;
+	border-radius: var(--pixswipr-radius);
+	box-shadow: 0 1px 3px var(--pixswipr-shadow), 0 1px 2px rgba(0, 0, 0, 0.06);
+	margin-bottom: 20px;
+	overflow: hidden;
+}
+
+.post-type-pixswipr_slider .postbox .postbox-header {
+	background: linear-gradient(135deg, var(--pixswipr-lighter) 0%, var(--pixswipr-light) 100%);
+	border-bottom: 1px solid var(--pixswipr-border);
+	padding: 16px 20px;
+}
+
+.post-type-pixswipr_slider .postbox .postbox-header h2 {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--pixswipr-secondary);
+	margin: 0;
+	padding: 0;
+}
+
+.post-type-pixswipr_slider .postbox .inside {
+	padding: 0;
+	background: var(--pixswipr-lighter);
+}
+
+/* ==========================================================================
+   Tabbed Layout
+   ========================================================================== */
+
+.pixswipr-metabox-tabs-wrapper {
+	display: flex;
+	min-height: 500px;
+}
+
+.pixswipr-metabox-tabs-nav {
+	width: 200px;
+	background: var(--pixswipr-light);
+	border-right: 1px solid var(--pixswipr-border);
+	padding: 20px 0;
+	flex-shrink: 0;
+}
+
+.pixswipr-metabox-tab-link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 20px;
+	text-decoration: none;
+	color: var(--pixswipr-text-muted);
+	font-weight: 500;
+	font-size: 14px;
+	border-left: 3px solid transparent;
+	transition: all 0.25s ease;
+}
+
+.pixswipr-metabox-tab-link:hover {
+	background: var(--pixswipr-brand-soft);
+	color: var(--pixswipr-text);
+}
+
+.pixswipr-metabox-tab-link:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+.pixswipr-metabox-tab-link:focus-visible {
+	outline: 2px solid var(--pixswipr-brand-strong);
+	outline-offset: -2px;
+}
+
+.pixswipr-metabox-tab-link.active {
+	background: var(--pixswipr-lighter);
+	border-left-color: var(--pixswipr-brand-strong);
+	color: var(--pixswipr-ink);
+	font-weight: 600;
+}
+
+.pixswipr-metabox-tab-link.active .dashicons {
+	color: var(--pixswipr-brand-deep);
+}
+
+.pixswipr-metabox-tab-link .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.pixswipr-metabox-tabs-content {
+	flex: 1;
+	padding: 24px;
+	overflow-y: auto;
+}
+
+.pixswipr-metabox-tab-pane {
+	display: none;
+}
+
+.pixswipr-metabox-tab-pane.active {
+	display: block;
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+.pixswipr-section {
+	margin-bottom: 32px;
+}
+
+.pixswipr-section:last-child {
+	margin-bottom: 0;
+}
+
+.pixswipr-section-header {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--pixswipr-text);
+	margin: 0 0 20px 0;
+	padding: 0 0 12px 0;
+	border-bottom: 2px solid var(--pixswipr-brand-strong);
+	text-align: left;
+}
+
+.pixswipr-subsection-header {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--pixswipr-text-muted);
+	margin: 24px 0 14px 0;
+	padding: 0 0 8px 0;
+	border-bottom: 1px solid var(--pixswipr-border);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.pixswipr-subsection-header:first-of-type {
+	margin-top: 0;
+}
+
+/* ==========================================================================
+   Image Cards - Two Column Layout
+   ========================================================================== */
+
+/* Side by side only where each card has room for its fields: the window's width
+   says little, the admin menu and the sidebar take their share of it. */
+.pixswipr-image-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+	gap: 24px;
+}
+
+.pixswipr-image-card {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	gap: 20px;
+	background: var(--pixswipr-light);
+	border: 1px solid var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius);
+	padding: 20px;
+	align-items: center;
+}
+
+.pixswipr-image-card-preview {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.pixswipr-image-preview {
+	width: 160px;
+	height: 120px;
+	background: var(--pixswipr-lighter);
+	border: 2px dashed var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius-sm);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.pixswipr-image-preview img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.pixswipr-image-placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	color: var(--pixswipr-text-muted);
+}
+
+.pixswipr-image-placeholder .dashicons {
+	font-size: 32px;
+	width: 32px;
+	height: 32px;
+	opacity: 0.5;
+}
+
+.pixswipr-image-placeholder span {
+	font-size: 12px;
+}
+
+.pixswipr-image-actions {
+	display: flex;
+	gap: 8px;
+}
+
+.pixswipr-image-card-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* ==========================================================================
+   Form Fields
+   ========================================================================== */
+
+.pixswipr-field {
+	margin-bottom: 0;
+}
+
+.pixswipr-field label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--pixswipr-text);
+	text-align: left;
+}
+
+.pixswipr-field input[type="text"],
+.pixswipr-field input[type="url"],
+.pixswipr-field input[type="number"],
+.pixswipr-field input[type="email"],
+.pixswipr-field textarea,
+.pixswipr-field select {
+	width: 100%;
+	padding: 10px 14px;
+	font-size: 14px;
+	border: 1.5px solid var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius-sm);
+	background: var(--pixswipr-lighter);
+	color: var(--pixswipr-text);
+	transition: all 0.2s ease;
+}
+
+/* WP core sets line-height:2 on admin selects, which stacks on the padding
+   above and leaves a 60px-tall control. The background shorthand above also
+   wipes out core's dropdown arrow, so put one back. */
+.pixswipr-field select {
+	line-height: 1.4;
+	padding-right: 34px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%236b7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	cursor: pointer;
+}
+
+.pixswipr-field input:focus,
+.pixswipr-field textarea:focus,
+.pixswipr-field select:focus {
+	border-color: var(--pixswipr-brand-strong);
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+	outline: none;
+}
+
+.pixswipr-field textarea {
+	min-height: 100px;
+	resize: vertical;
+}
+
+.pixswipr-field-hint {
+	margin-top: 4px;
+	font-size: 12px;
+	color: var(--pixswipr-text-muted);
+}
+
+.pixswipr-field-group {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 20px;
+	margin-bottom: 20px;
+}
+
+.pixswipr-field-group:last-child {
+	margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Toggle Switches
+   ========================================================================== */
+
+.pixswipr-toggles {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pixswipr-toggle-field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 18px;
+	background: var(--pixswipr-light);
+	border-radius: var(--pixswipr-radius-sm);
+}
+
+.pixswipr-toggle-info {
+	flex: 1;
+	margin-right: 20px;
+	text-align: left;
+}
+
+.pixswipr-toggle-info .label {
+	display: block;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--pixswipr-text);
+	margin-bottom: 2px;
+}
+
+.pixswipr-toggle-info .description {
+	font-size: 12px;
+	color: var(--pixswipr-text-muted);
+}
+
+.pixswipr-toggle {
+	position: relative;
+	display: inline-block;
+	width: 52px;
+	height: 28px;
+	flex-shrink: 0;
+}
+
+.pixswipr-toggle input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.pixswipr-toggle-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #ccd3db;
+	transition: 0.3s;
+	border-radius: 28px;
+}
+
+.pixswipr-toggle-slider:before {
+	position: absolute;
+	content: "";
+	height: 22px;
+	width: 22px;
+	left: 3px;
+	bottom: 3px;
+	background-color: white;
+	transition: 0.3s;
+	border-radius: 50%;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.pixswipr-toggle input:checked+.pixswipr-toggle-slider {
+	background: var(--pixswipr-gradient-brand);
+}
+
+.pixswipr-toggle input:checked+.pixswipr-toggle-slider:before {
+	transform: translateX(24px);
+}
+
+/* ==========================================================================
+   Shortcode Box - Side Metabox
+   ========================================================================== */
+
+.pixswipr-shortcode-box {
+	padding: 16px;
+}
+
+.pixswipr-shortcode-label {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--pixswipr-text-muted);
+	margin-bottom: 10px;
+	font-weight: 600;
+}
+
+.pixswipr-shortcode-input {
+	width: 100%;
+	padding: 12px 14px;
+	font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+	font-size: 13px;
+	background: var(--pixswipr-light);
+	border: 1.5px solid var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius-sm);
+	color: var(--pixswipr-text);
+	margin-bottom: 12px;
+}
+
+.pixswipr-shortcode-input:focus {
+	border-color: var(--pixswipr-brand-strong);
+	outline: none;
+}
+
+.pixswipr-copy-shortcode {
+	width: 100%;
+	padding: 10px 16px !important;
+	font-weight: 500 !important;
+}
+
+.pixswipr-save-notice {
+	padding: 12px;
+	background: var(--pixswipr-light);
+	border-radius: var(--pixswipr-radius-sm);
+	color: var(--pixswipr-text-muted);
+	font-size: 13px;
+	text-align: center;
+	margin: 0;
+}
+
+/* ==========================================================================
+   Upload Buttons
+   ========================================================================== */
+
+.pixswipr-upload-btn {
+	background: var(--pixswipr-ink) !important;
+	border-color: var(--pixswipr-ink) !important;
+	color: #fff !important;
+}
+
+.pixswipr-upload-btn:hover,
+.pixswipr-upload-btn:focus {
+	background: var(--pixswipr-ink-hover) !important;
+	border-color: var(--pixswipr-ink-hover) !important;
+	color: var(--pixswipr-brand) !important;
+}
+
+.pixswipr-remove-btn {
+	background: transparent !important;
+	border-color: var(--pixswipr-border) !important;
+	color: var(--pixswipr-text-muted) !important;
+}
+
+.pixswipr-remove-btn:hover {
+	border-color: var(--pixswipr-danger) !important;
+	color: var(--pixswipr-danger) !important;
+}
+
+/* ==========================================================================
+   Settings Page
+   ========================================================================== */
+
+.pixswipr-settings-wrap {
+	max-width: 1200px;
+	margin: 20px 0;
+}
+
+/*
+ * Brand-yellow header with ink text — white on the hero yellow lands around
+ * 1.5:1 and is unreadable, so everything on it is ink.
+ */
+.pixswipr-settings-header {
+	background: var(--pixswipr-gradient-brand);
+	padding: 40px;
+	margin-bottom: 24px;
+	border-radius: var(--pixswipr-radius);
+	color: var(--pixswipr-ink);
+	box-shadow: var(--pixswipr-shadow-lg);
+}
+
+.pixswipr-settings-header h1 {
+	color: var(--pixswipr-ink);
+	margin: 0 0 8px 0;
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.pixswipr-settings-header p {
+	color: rgba(38, 46, 51, 0.75);
+	margin: 5px 0 0;
+}
+
+/* Core relocates admin notices to sit after this marker, keeping them out of
+   the branded header. */
+.pixswipr-settings-wrap hr.wp-header-end {
+	display: block;
+	height: 0;
+	margin: 0;
+	border: 0;
+	visibility: hidden;
+}
+
+.pixswipr-settings-wrap > .notice,
+.pixswipr-settings-wrap > .updated,
+.pixswipr-settings-wrap > .error {
+	margin: 0 0 24px;
+	border-radius: var(--pixswipr-radius-sm);
+	border-left-width: 4px;
+	box-shadow: 0 1px 3px var(--pixswipr-shadow);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* The admin menu and the sidebar leave little of the window: here the tabs go on
+   top, and columns appear only where they have room. An open color picker is
+   257px wide. */
+@media (max-width: 1300px) {
+	.pixswipr-metabox-tabs-wrapper {
+		flex-direction: column;
+	}
+
+	.pixswipr-metabox-tabs-nav {
+		width: 100%;
+		display: flex;
+		border-right: none;
+		border-bottom: 1px solid var(--pixswipr-border);
+		padding: 0;
+		overflow-x: auto;
+	}
+
+	.pixswipr-metabox-tab-link {
+		flex: 1;
+		justify-content: center;
+		border-left: none;
+		border-bottom: 3px solid transparent;
+		padding: 14px 16px;
+		white-space: nowrap;
+	}
+
+	.pixswipr-metabox-tab-link.active {
+		border-left: none;
+		border-bottom-color: var(--pixswipr-brand-strong);
+	}
+
+	.pixswipr-field-group {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 257px), 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	.pixswipr-image-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pixswipr-image-card-preview {
+		order: 1;
+	}
+
+	.pixswipr-image-card-fields {
+		order: 2;
+	}
+}
+
+@media (max-width: 600px) {
+	.pixswipr-metabox-tabs-content {
+		padding: 16px;
+	}
+
+	.pixswipr-field-group {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ==========================================================================
+   3-Image Cards Layout
+   ========================================================================== */
+
+/* Range Slider Field */
+.pixswipr-range-field {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.pixswipr-range-slider {
+	flex: 1;
+	height: 6px;
+	-webkit-appearance: none;
+	appearance: none;
+	background: var(--pixswipr-border);
+	border-radius: 3px;
+	outline: none;
+	cursor: pointer;
+}
+
+.pixswipr-range-slider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	background: var(--pixswipr-brand-strong);
+	border-radius: 50%;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.pixswipr-range-slider::-webkit-slider-thumb:hover {
+	transform: scale(1.1);
+	box-shadow: 0 2px 8px rgba(169, 124, 7, 0.3);
+}
+
+.pixswipr-range-slider::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	background: var(--pixswipr-brand-strong);
+	border-radius: 50%;
+	cursor: pointer;
+	border: none;
+}
+
+.pixswipr-range-value {
+	min-width: 40px;
+	padding: 4px 8px;
+	background: var(--pixswipr-secondary);
+	color: #fff;
+	border-radius: 4px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 500;
+}
+/* ==========================================================================
+   Template Style Picker (metabox)
+   ========================================================================== */
+
+.pixswipr-style-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 8px 0 0;
+	list-style: none;
+	padding: 0;
+}
+
+.pixswipr-style-picker li {
+	margin: 0;
+}
+
+.pixswipr-style-picker label {
+	display: block;
+	border: 2px solid #ddd;
+	border-radius: 6px;
+	padding: 6px;
+	cursor: pointer;
+	text-align: center;
+	background: #fff;
+	transition: border-color 0.15s ease;
+}
+
+.pixswipr-style-picker label:hover {
+	border-color: #bbb;
+}
+
+.pixswipr-style-picker input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.pixswipr-style-picker img {
+	display: block;
+	width: 96px;
+	height: auto;
+}
+
+.pixswipr-style-picker span {
+	display: block;
+	font-size: 11px;
+	margin-top: 4px;
+	color: #50575e;
+}
+
+.pixswipr-style-picker label:has(input:checked) {
+	border-color: var(--pixswipr-brand-strong);
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+}
+
+/* Brand-neutral secondary buttons on PixSwipr screens, so the user's admin
+   colour scheme cannot repaint them. */
+.wp-core-ui .pixswipr-settings-wrap .button:not(.button-primary):not(.pixswipr-action--danger):not(.pixswipr-button-primary) {
+	color: var(--pixswipr-text);
+	border-color: var(--pixswipr-border);
+	background: var(--pixswipr-lighter);
+}
+
+.wp-core-ui .pixswipr-settings-wrap .button:not(.button-primary):not(.pixswipr-action--danger):not(.pixswipr-button-primary) .dashicons {
+	color: var(--pixswipr-brand-deep);
+}
+
+.wp-core-ui .pixswipr-settings-wrap .button:not(.button-primary):not(.pixswipr-action--danger):not(.pixswipr-button-primary):hover,
+.wp-core-ui .pixswipr-settings-wrap .button:not(.button-primary):not(.pixswipr-action--danger):not(.pixswipr-button-primary):focus {
+	color: var(--pixswipr-ink);
+	border-color: var(--pixswipr-brand-strong);
+	background: var(--pixswipr-brand-soft);
+}
+
+.wp-core-ui .pixswipr-settings-wrap .button:not(.button-primary):focus {
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+	outline: none;
+}
+
+/* Ink primaries. */
+.wp-core-ui .pixswipr-settings-wrap .button-primary {
+	background: var(--pixswipr-ink);
+	border-color: var(--pixswipr-ink);
+	color: #fff;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.wp-core-ui .pixswipr-settings-wrap .button-primary:hover,
+.wp-core-ui .pixswipr-settings-wrap .button-primary:focus {
+	background: var(--pixswipr-ink-hover);
+	border-color: var(--pixswipr-ink-hover);
+	color: var(--pixswipr-brand);
+}
+
+.wp-core-ui .pixswipr-settings-wrap .button-primary:focus {
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+	outline: none;
+}
+
+.wp-core-ui .pixswipr-settings-wrap .button-primary.button-hero {
+	padding: 10px 24px;
+	font-size: 15px;
+	font-weight: 600;
+	border: 0;
+	border-radius: var(--pixswipr-radius-sm);
+	background: var(--pixswipr-gradient-ink);
+	box-shadow: var(--pixswipr-shadow-ink);
+}
+
+/* ==========================================================================
+   Progress overlay (AJAX actions)
+   ========================================================================== */
+
+@keyframes pixswipr-admin-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ==========================================================================
+   Inline notices (AJAX results)
+   ========================================================================== */
+
+.wp-core-ui .pixswipr-copy-shortcode.button-primary {
+	background: var(--pixswipr-ink);
+	border-color: var(--pixswipr-ink);
+	color: #fff;
+	text-shadow: none;
+	box-shadow: none;
+}
+
+.wp-core-ui .pixswipr-copy-shortcode.button-primary:hover,
+.wp-core-ui .pixswipr-copy-shortcode.button-primary:focus {
+	background: var(--pixswipr-ink-hover);
+	border-color: var(--pixswipr-ink-hover);
+	color: var(--pixswipr-brand);
+}
+
+.wp-core-ui .pixswipr-copy-shortcode.button-primary:focus {
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+	outline: none;
+}
+
+/* ==========================================================================
+   Settings screen structure
+   ========================================================================== */
+
+.pixswipr-settings-wrap {
+	max-width: none;
+	margin: 20px 20px 0 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.pixswipr-settings-header {
+	padding: 30px 40px;
+	margin-bottom: 30px;
+}
+
+.pixswipr-settings-header-content {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+.pixswipr-settings-header-left {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+/* Ink tile with the brand glyph — white on the hero yellow is unreadable. */
+.pixswipr-settings-icon {
+	width: 60px;
+	height: 60px;
+	background: var(--pixswipr-ink);
+	border-radius: var(--pixswipr-radius);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: var(--pixswipr-shadow-ink);
+	flex-shrink: 0;
+}
+
+.pixswipr-settings-icon .dashicons {
+	font-size: 32px;
+	width: 32px;
+	height: 32px;
+	color: var(--pixswipr-brand);
+}
+
+/* Colours are baked into the SVG, not inherited. 44px inside the 60px plate:
+   below ~40px the divider handle's chevrons stop reading as detail. */
+.pixswipr-settings-icon .pixswipr-brand-mark {
+	width: 44px;
+	height: 44px;
+}
+
+.pixswipr-version-badge {
+	background: var(--pixswipr-ink);
+	color: var(--pixswipr-brand);
+	padding: 6px 16px;
+	border-radius: 20px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+/* Icon tabs */
+.pixswipr-settings-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 30px;
+	border-bottom: 2px solid var(--pixswipr-border);
+	padding-bottom: 0;
+}
+
+.pixswipr-tab {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 24px;
+	background: transparent;
+	border: none;
+	border-bottom: 3px solid transparent;
+	color: var(--pixswipr-text-muted);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	position: relative;
+	bottom: -2px;
+}
+
+.pixswipr-tab:hover {
+	color: var(--pixswipr-text);
+	background: var(--pixswipr-brand-tint);
+}
+
+.pixswipr-tab:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+.pixswipr-tab:focus-visible {
+	outline: 2px solid var(--pixswipr-brand-strong);
+	outline-offset: -2px;
+	border-radius: var(--pixswipr-radius-sm) var(--pixswipr-radius-sm) 0 0;
+}
+
+/* Ink label, yellow underline — the accent carries the state, not the text. */
+.pixswipr-tab.active {
+	color: var(--pixswipr-ink);
+	font-weight: 600;
+	border-bottom-color: var(--pixswipr-brand-strong);
+	background: var(--pixswipr-brand-soft);
+}
+
+.pixswipr-tab .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.pixswipr-tab.active .dashicons {
+	color: var(--pixswipr-brand-deep);
+}
+
+/* Content area */
+.pixswipr-settings-content {
+	background: var(--pixswipr-light);
+	border-radius: var(--pixswipr-radius);
+	padding: 30px;
+}
+
+.pixswipr-settings-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+	gap: 24px;
+	margin-bottom: 24px;
+}
+
+.pixswipr-settings-grid:last-child {
+	margin-bottom: 0;
+}
+
+.pixswipr-settings-grid--thirds {
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Cards */
+.pixswipr-settings-card {
+	background: #fff;
+	border-radius: var(--pixswipr-radius);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+	overflow: hidden;
+	transition: all 0.3s ease;
+}
+
+.pixswipr-settings-card:hover {
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.05);
+	transform: translateY(-2px);
+}
+
+.pixswipr-card-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 20px 24px;
+	background: linear-gradient(135deg, var(--pixswipr-light) 0%, var(--pixswipr-lighter) 100%);
+	border-bottom: 1px solid var(--pixswipr-border);
+}
+
+.pixswipr-card-header .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	color: var(--pixswipr-brand-deep);
+}
+
+.pixswipr-card-header h2 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--pixswipr-text);
+}
+
+.pixswipr-card-body {
+	padding: 24px;
+}
+
+.pixswipr-card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--pixswipr-border);
+}
+
+.pixswipr-card-description {
+	color: var(--pixswipr-text-muted);
+	font-size: 14px;
+	margin: 0 0 20px;
+	line-height: 1.6;
+}
+
+/* Setting rows */
+.pixswipr-setting-row {
+	margin-bottom: 24px;
+}
+
+.pixswipr-setting-row:last-child {
+	margin-bottom: 0;
+}
+
+/* Toggle rows (settings screen) */
+.pixswipr-toggle-label {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	cursor: pointer;
+	padding: 16px;
+	background: var(--pixswipr-light);
+	border-radius: var(--pixswipr-radius-sm);
+	transition: all 0.3s ease;
+}
+
+.pixswipr-toggle-label:hover {
+	background: var(--pixswipr-brand-tint);
+}
+
+.pixswipr-toggle-label input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.pixswipr-toggle-label .pixswipr-toggle-slider {
+	position: relative;
+	top: auto;
+	left: auto;
+	right: auto;
+	bottom: auto;
+	width: 48px;
+	height: 26px;
+	background: var(--pixswipr-border);
+	border-radius: 26px;
+	transition: all 0.3s ease;
+	flex-shrink: 0;
+}
+
+.pixswipr-toggle-label .pixswipr-toggle-slider::before {
+	content: "";
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	left: 2px;
+	top: 2px;
+	bottom: auto;
+	background: #fff;
+	border-radius: 50%;
+	transition: all 0.3s ease;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pixswipr-toggle-label input[type="checkbox"]:checked + .pixswipr-toggle-slider {
+	background: var(--pixswipr-gradient-ink);
+}
+
+.pixswipr-toggle-label input[type="checkbox"]:checked + .pixswipr-toggle-slider::before {
+	transform: translateX(22px);
+}
+
+.pixswipr-toggle-label input[type="checkbox"]:focus-visible + .pixswipr-toggle-slider {
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+}
+
+.pixswipr-toggle-text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.pixswipr-toggle-text strong {
+	color: var(--pixswipr-text);
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.pixswipr-toggle-text small {
+	color: var(--pixswipr-text-muted);
+	font-size: 13px;
+}
+
+/* Form fields */
+.pixswipr-field-label {
+	display: block;
+	font-weight: 600;
+	color: var(--pixswipr-text);
+	margin-bottom: 8px;
+	font-size: 14px;
+}
+
+.pixswipr-select,
+.pixswipr-settings-wrap select.pixswipr-select {
+	width: 100%;
+	max-width: 100%;
+	padding: 10px 14px;
+	border: 2px solid var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius-sm);
+	font-size: 14px;
+	color: var(--pixswipr-text);
+	background-color: #fff;
+	transition: all 0.3s ease;
+	line-height: 1.4;
+	min-height: 42px;
+}
+
+.pixswipr-select:focus,
+.pixswipr-settings-wrap select.pixswipr-select:focus{
+	outline: none;
+	border-color: var(--pixswipr-brand-deep);
+	box-shadow: 0 0 0 3px var(--pixswipr-brand-ring);
+}
+
+.pixswipr-field-help {
+	margin: 8px 0 0;
+	color: var(--pixswipr-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* Steps list (Welcome) */
+.pixswipr-steps {
+	margin: 0;
+	padding-left: 22px;
+	color: var(--pixswipr-text);
+	font-size: 14px;
+	line-height: 2;
+}
+
+/* Branded buttons — qualified so the per-user admin colour scheme cannot
+   repaint them. */
+.pixswipr-button-primary,
+.wp-core-ui .button.pixswipr-button-primary,
+.wp-core-ui input[type="submit"].pixswipr-button-primary {
+	background: var(--pixswipr-gradient-ink);
+	border: none;
+	color: #fff;
+	padding: 12px 32px;
+	height: auto;
+	line-height: 1.4;
+	border-radius: var(--pixswipr-radius-sm);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: var(--pixswipr-shadow-ink);
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	text-shadow: none;
+	text-decoration: none;
+}
+
+.pixswipr-button-primary:hover,
+.wp-core-ui .button.pixswipr-button-primary:hover,
+.wp-core-ui .button.pixswipr-button-primary:focus,
+.wp-core-ui input[type="submit"].pixswipr-button-primary:hover,
+.wp-core-ui input[type="submit"].pixswipr-button-primary:focus {
+	background: var(--pixswipr-ink-hover);
+	transform: translateY(-2px);
+	box-shadow: var(--pixswipr-shadow-ink);
+	color: var(--pixswipr-brand);
+	border: none;
+	outline: none;
+}
+
+.wp-core-ui .button.pixswipr-button-primary:focus-visible,
+.wp-core-ui input[type="submit"].pixswipr-button-primary:focus-visible {
+	outline: 2px solid var(--pixswipr-brand-strong);
+	outline-offset: 2px;
+}
+
+.pixswipr-button-primary:active,
+.wp-core-ui .button.pixswipr-button-primary:active {
+	transform: translateY(0);
+}
+
+.pixswipr-button-secondary,
+.wp-core-ui .button.pixswipr-button-secondary {
+	background: #fff;
+	border: 2px solid var(--pixswipr-border);
+	color: var(--pixswipr-text);
+	padding: 10px 24px;
+	height: auto;
+	line-height: 1.4;
+	border-radius: var(--pixswipr-radius-sm);
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	text-decoration: none;
+}
+
+/* WP core gives .button .dashicons a line-height near 1.9 to centre icons in
+   its own button metrics. These buttons are flex containers that centre the
+   icon box themselves, so that line-height only draws the glyph low inside
+   its own box. Reset it and let flex do the centring. */
+.wp-core-ui .button.pixswipr-button-secondary .dashicons,
+.wp-core-ui .button.pixswipr-button-primary .dashicons,
+.wp-core-ui .pixswipr-settings-wrap .button .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 1;
+	display: block;
+	flex: 0 0 auto;
+}
+
+.wp-core-ui .button.pixswipr-button-secondary .dashicons {
+	color: var(--pixswipr-brand-deep);
+}
+
+.pixswipr-button-secondary:hover,
+.wp-core-ui .button.pixswipr-button-secondary:hover,
+.wp-core-ui .button.pixswipr-button-secondary:focus {
+	border-color: var(--pixswipr-brand-strong);
+	color: var(--pixswipr-ink);
+	background: var(--pixswipr-brand-soft);
+}
+
+.pixswipr-benefits {
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.pixswipr-benefits li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 10px;
+	font-size: 13px;
+	color: var(--pixswipr-text);
+}
+
+.pixswipr-benefits .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	color: var(--pixswipr-success);
+}
+
+/* Small screens */
+@media screen and (max-width: 782px) {
+	.pixswipr-settings-wrap {
+		margin-right: 10px;
+	}
+
+	.pixswipr-settings-header {
+		padding: 22px 24px;
+	}
+
+	.pixswipr-settings-header-content {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.pixswipr-settings-content {
+		padding: 16px;
+	}
+
+	.pixswipr-settings-grid,
+	.pixswipr-settings-grid--thirds {
+		grid-template-columns: 1fr;
+	}
+
+}
+
+/* ==========================================================================
+   RTL
+   ========================================================================== */
+
+body.rtl .pixswipr-metabox-tabs-nav {
+	border-right: 0;
+	border-left: 1px solid var(--pixswipr-border);
+}
+
+body.rtl .pixswipr-metabox-tab-link {
+	border-left: 0;
+	border-right: 3px solid transparent;
+}
+
+body.rtl .pixswipr-metabox-tab-link.active {
+	border-left: 0;
+	border-right: 3px solid var(--pixswipr-brand-strong);
+}
+
+body.rtl .pixswipr-steps {
+	padding-left: 0;
+	padding-right: 22px;
+}
+
+/* ==========================================================================
+   Image link picker
+   ========================================================================== */
+
+.pixswipr-link-field {
+	position: relative;
+}
+
+.pixswipr-link-control {
+	position: relative;
+	display: block;
+}
+
+.pixswipr-link-control-icon {
+	position: absolute;
+	top: 50%;
+	left: 10px;
+	transform: translateY(-50%);
+	font-size: 17px;
+	width: 17px;
+	height: 17px;
+	color: var(--pixswipr-text-muted);
+	pointer-events: none;
+}
+
+.pixswipr-link-field input.pixswipr-link-url {
+	width: 100%;
+	padding-left: 34px;
+	padding-right: 34px;
+}
+
+.pixswipr-link-clear {
+	position: absolute;
+	top: 50%;
+	right: 6px;
+	transform: translateY(-50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--pixswipr-text-muted);
+	cursor: pointer;
+}
+
+.pixswipr-link-clear:hover,
+.pixswipr-link-clear:focus {
+	background: var(--pixswipr-light);
+	color: var(--pixswipr-danger);
+}
+
+.pixswipr-link-clear .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.pixswipr-link-clear[hidden] {
+	display: none;
+}
+
+.pixswipr-link-results {
+	position: absolute;
+	z-index: 30;
+	left: 0;
+	right: 0;
+	margin: 2px 0 0;
+	padding: 0;
+	max-height: 240px;
+	overflow-y: auto;
+	list-style: none;
+	background: #fff;
+	border: 1px solid var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius-sm);
+	box-shadow: 0 8px 20px rgba(38, 46, 51, 0.14);
+}
+
+.pixswipr-link-results--above {
+	top: auto;
+	bottom: 100%;
+	margin: 0 0 2px;
+}
+
+.pixswipr-link-results li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 0;
+	padding: 9px 12px;
+	cursor: pointer;
+	border-bottom: 1px solid var(--pixswipr-light);
+}
+
+.pixswipr-link-results li:last-child {
+	border-bottom: 0;
+}
+
+.pixswipr-link-results li:hover,
+.pixswipr-link-results li:focus {
+	background: var(--pixswipr-brand-soft);
+	outline: none;
+}
+
+.pixswipr-link-result-title {
+	font-size: 13px;
+	color: var(--pixswipr-text);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pixswipr-link-result-type {
+	flex: 0 0 auto;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--pixswipr-text-muted);
+}
+
+.pixswipr-link-empty {
+	padding: 10px 12px;
+	color: var(--pixswipr-text-muted);
+	font-size: 13px;
+	cursor: default;
+}
+
+.pixswipr-link-linked {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 8px 0 0;
+	padding: 6px 10px;
+	background: var(--pixswipr-brand-soft);
+	border-radius: var(--pixswipr-radius-sm);
+	font-size: 12px;
+	color: var(--pixswipr-ink);
+}
+
+.pixswipr-link-linked .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--pixswipr-brand-deep);
+}
+
+.pixswipr-link-linked-title {
+	flex: 1 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+/* display:flex beats the UA stylesheet's [hidden]{display:none}, so the
+   linked-content chip has to opt out explicitly or it shows up empty. */
+.pixswipr-link-linked[hidden] {
+	display: none;
+}
+
+/* Mismatched image shapes — flagged at authoring time. */
+.pixswipr-aspect-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0 0 20px;
+	padding: 12px 14px;
+	border: 1px solid var(--pixswipr-warning-line);
+	border-radius: var(--pixswipr-radius-sm);
+	background: var(--pixswipr-warning-soft);
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--pixswipr-text);
+}
+
+.pixswipr-aspect-notice[hidden] {
+	display: none;
+}
+
+.pixswipr-aspect-notice .dashicons {
+	flex: 0 0 auto;
+	color: var(--pixswipr-warning);
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 1;
+}
+
+/* More Plugins tab --------------------------------------------------------- */
+
+.pixswipr-more-intro {
+	margin-block-end: 24px;
+}
+
+.pixswipr-plugin-grid {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+.pixswipr-plugin {
+	background: #fff;
+	border: 1px solid var(--pixswipr-border);
+	border-radius: var(--pixswipr-radius);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+	display: flex;
+	flex-direction: column;
+	padding: 24px;
+}
+
+.pixswipr-plugin__head {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.pixswipr-plugin__icon {
+	border-radius: var(--pixswipr-radius-sm);
+	flex: none;
+	height: 56px;
+	width: 56px;
+}
+
+.pixswipr-plugin__title {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+}
+
+.pixswipr-plugin__title h3 {
+	color: var(--pixswipr-text);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin: 0;
+}
+
+.pixswipr-plugin__description {
+	color: var(--pixswipr-text-muted);
+	flex: 1 1 auto;
+	font-size: 13px;
+	line-height: 1.6;
+	margin: 0 0 24px;
+}
+
+.pixswipr-plugin__actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: auto;
+}
+
+.pixswipr-plugin__actions .dashicons {
+	font-size: 14px;
+	height: 14px;
+	width: 14px;
+}
+
+/* No motion on the card buttons. The design system lifts a primary button 2px
+   on hover, which reads as jitter in a grid where the pointer crosses several
+   cards on its way somewhere. Hover colours are kept — only the animation
+   goes, so the buttons still respond, they just do not move or fade. */
+.wp-core-ui .pixswipr-plugin__actions .button.pixswipr-button-primary,
+.wp-core-ui .pixswipr-plugin__actions .button.pixswipr-button-secondary {
+	transition: none;
+}
+
+.wp-core-ui .pixswipr-plugin__actions .button.pixswipr-button-primary:hover,
+.wp-core-ui .pixswipr-plugin__actions .button.pixswipr-button-primary:focus,
+.wp-core-ui .pixswipr-plugin__actions .button.pixswipr-button-primary:active {
+	transform: none;
+}
+
+.pixswipr-plugin__running {
+	align-items: center;
+	color: var(--pixswipr-success);
+	display: inline-flex;
+	font-size: 13px;
+	font-weight: 500;
+	gap: 8px;
+}
+
+.pixswipr-pill {
+	align-items: center;
+	background: var(--pixswipr-light);
+	border-radius: 999px;
+	color: var(--pixswipr-text-muted);
+	display: inline-flex;
+	font-size: 11px;
+	font-weight: 600;
+	gap: 4px;
+	letter-spacing: 0.04em;
+	padding: 2px 10px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pixswipr-pill--on {
+	background: var(--pixswipr-success-soft);
+	color: var(--pixswipr-success);
+}
+
+.pixswipr-pill--brand {
+	background: var(--pixswipr-brand-soft);
+	color: var(--pixswipr-brand-deep);
+}
+
+/* Core's a:visited (0-1-1) outranks a bare button class (0-1-0) and turns a
+   clicked card button link-blue. Pin the label color for anchor buttons. */
+a.pixswipr-button-primary:visited,
+.wp-core-ui a.button.pixswipr-button-primary:visited {
+	color: #fff;
+}
+
+a.pixswipr-button-secondary:visited,
+.wp-core-ui a.button.pixswipr-button-secondary:visited {
+	color: var(--pixswipr-text);
+}
+
+/* Icon colors are part of the design system, and third parties reach for
+   them: Elementor 4.2.2 ships `[class*="branch-7"].wp-core-ui .button
+   .dashicons { color: var(--wp-admin-theme-color) }`, painting every admin
+   button icon in the Administration Color Scheme on WP 7+. The leading
+   `body` lifts these to (0,4,1) so they beat that (0,4,0) regardless of
+   stylesheet order; `inherit` keeps icons on the button's own label color,
+   hover states included. */
+body.wp-core-ui .button.pixswipr-button-primary .dashicons,
+body.wp-core-ui .button.pixswipr-button-secondary .dashicons,
+body.wp-core-ui .button.pixswipr-button-primary:hover .dashicons,
+body.wp-core-ui .button.pixswipr-button-secondary:hover .dashicons {
+	color: inherit;
+}
+
+/* Standalone fields in a method block need the same rhythm as field groups;
+   the base .pixswipr-field is marginless because groups own the spacing. */
+.pixswipr-method-fields > .pixswipr-field {
+	margin-bottom: 20px;
+}
+
+.pixswipr-method-fields > .pixswipr-field:last-child {
+	margin-bottom: 0;
+}
+

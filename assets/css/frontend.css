@@ -1,0 +1,1498 @@
+/**
+ * PixSwipr Frontend Styles
+ *
+ * The `.twentytwenty-*` rules derive from TwentyTwenty by ZURB
+ * (https://github.com/zurb/twentytwenty), copyright 2018 ZURB — MIT per its
+ * README, ISC per its LICENSE.md, both permissive and GPL-compatible. They
+ * are modified.
+ *
+ * The three handle and label designs, the fullscreen popup and its button, the
+ * preloader and the slider info began as the styles of "Ultimate Before After
+ * Image Slider & Gallery - BEAF" by Themefic
+ * (https://wordpress.org/plugins/beaf-before-and-after-gallery/), GPLv2 or
+ * later, and are modified too. See THIRD-PARTY-NOTICES.txt.
+ */
+
+:root {
+	--pixswipr-primary: #ec3130;
+	--pixswipr-handle-color: #fff;
+	--pixswipr-overlay-color: rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   TwentyTwenty Core Styles
+   ========================================================================== */
+
+/* Handle Lines */
+.twentytwenty-horizontal .twentytwenty-handle:before,
+.twentytwenty-horizontal .twentytwenty-handle:after,
+.twentytwenty-vertical .twentytwenty-handle:before,
+.twentytwenty-vertical .twentytwenty-handle:after {
+	content: " ";
+	display: block;
+	background: white;
+	position: absolute;
+	z-index: 30;
+	-webkit-box-shadow: 0px 0px 12px rgba(51, 51, 51, 0.5);
+	-moz-box-shadow: 0px 0px 12px rgba(80, 77, 77, 0.5);
+	box-shadow: 0px 0px 12px rgba(51, 51, 51, 0.5);
+}
+
+.twentytwenty-horizontal .twentytwenty-handle:before,
+.twentytwenty-horizontal .twentytwenty-handle:after {
+	width: 3px;
+	height: 9999px;
+	left: 50%;
+	margin-left: -1.5px;
+}
+
+.twentytwenty-vertical .twentytwenty-handle:before,
+.twentytwenty-vertical .twentytwenty-handle:after {
+	width: 9999px;
+	height: 3px;
+	top: 50%;
+	margin-top: -1.5px;
+}
+
+/* Labels and Overlay */
+.twentytwenty-before-label,
+.twentytwenty-after-label,
+.twentytwenty-overlay {
+	position: absolute;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.twentytwenty-before-label,
+.twentytwenty-after-label,
+.twentytwenty-overlay {
+	-webkit-transition-duration: 0.5s;
+	-moz-transition-duration: 0.5s;
+	transition-duration: 0.5s;
+}
+
+.twentytwenty-before-label,
+.twentytwenty-after-label {
+	-webkit-transition-property: opacity;
+	-moz-transition-property: opacity;
+	transition-property: opacity;
+	background: none !important;
+	/* Always as wide as the slider, so cqw below means the slider's width. */
+	container-type: inline-size;
+}
+
+.twentytwenty-before-label:before,
+.twentytwenty-after-label:before {
+	color: white;
+	font-size: 13px;
+	letter-spacing: 0.1em;
+	position: absolute;
+	background: rgba(255, 255, 255, 0.2);
+	line-height: 18px;
+	padding: 10px 20px;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	-webkit-border-radius: 2px;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+}
+
+.twentytwenty-horizontal .twentytwenty-before-label:before,
+.twentytwenty-horizontal .twentytwenty-after-label:before {
+	top: 50%;
+	margin-top: -19px;
+	padding: 10px 20px;
+	padding: 10px clamp(8px, calc(15% - 28px), 20px);
+	box-sizing: border-box;
+	text-align: center;
+	max-width: calc(50% - 14px);
+	max-height: calc(50% + 15px);
+}
+
+.twentytwenty-vertical .twentytwenty-before-label:before,
+.twentytwenty-vertical .twentytwenty-after-label:before {
+	left: 50%;
+	margin-left: -45px;
+	text-align: center;
+	width: 90px;
+}
+
+/* Arrows */
+.twentytwenty-left-arrow,
+.twentytwenty-right-arrow,
+.twentytwenty-up-arrow,
+.twentytwenty-down-arrow {
+	width: 0;
+	height: 0;
+	border: 6px inset transparent !important;
+	position: absolute;
+}
+
+.twentytwenty-left-arrow,
+.twentytwenty-right-arrow {
+	top: 50%;
+	margin-top: -6px;
+}
+
+.twentytwenty-up-arrow,
+.twentytwenty-down-arrow {
+	left: 50%;
+	margin-left: -6px;
+}
+
+/* Container */
+.twentytwenty-container {
+	-webkit-box-sizing: content-box;
+	-moz-box-sizing: content-box;
+	box-sizing: content-box;
+	z-index: 0;
+	overflow: hidden;
+	position: relative;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+}
+
+/* The images print their size, so the browser needs telling that the height
+   follows the width. Most themes say so; Twenty Twenty-Five and other block
+   themes do not. :where() weighs nothing, so any other rule wins. */
+:where(.pixswipr-slider-outer) img {
+	max-width: 100%;
+	height: auto;
+}
+
+.twentytwenty-container img {
+	max-width: 100%;
+	position: absolute;
+	top: 0;
+	display: block;
+}
+
+.twentytwenty-container.active .twentytwenty-overlay,
+.twentytwenty-container.active :hover.twentytwenty-overlay {
+	background: rgba(0, 0, 0, 0);
+}
+
+.twentytwenty-container.active .twentytwenty-overlay .twentytwenty-before-label,
+.twentytwenty-container.active .twentytwenty-overlay .twentytwenty-after-label,
+.twentytwenty-container.active :hover.twentytwenty-overlay .twentytwenty-before-label,
+.twentytwenty-container.active :hover.twentytwenty-overlay .twentytwenty-after-label {
+	opacity: 0;
+}
+
+.twentytwenty-container * {
+	-webkit-box-sizing: content-box;
+	-moz-box-sizing: content-box;
+	box-sizing: content-box;
+}
+
+.twentytwenty-before-label {
+	opacity: 0;
+}
+
+.twentytwenty-before-label:before {
+	content: attr(data-content);
+}
+
+.twentytwenty-after-label {
+	opacity: 0;
+}
+
+.twentytwenty-after-label:before {
+	content: attr(data-content);
+}
+
+.twentytwenty-horizontal .twentytwenty-before-label:before {
+	left: 10px;
+}
+
+.twentytwenty-horizontal .twentytwenty-after-label:before {
+	right: 10px;
+}
+
+.twentytwenty-vertical .twentytwenty-before-label:before {
+	top: 10px;
+}
+
+.twentytwenty-vertical .twentytwenty-after-label:before {
+	bottom: 10px;
+}
+
+.twentytwenty-overlay {
+	-webkit-transition-property: background;
+	-moz-transition-property: background;
+	transition-property: background;
+	background: rgba(0, 0, 0, 0);
+	z-index: 25;
+}
+
+.twentytwenty-overlay:hover {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.twentytwenty-overlay:hover .twentytwenty-after-label {
+	opacity: 1;
+}
+
+.twentytwenty-overlay:hover .twentytwenty-before-label {
+	opacity: 1;
+}
+
+.twentytwenty-before {
+	z-index: 20;
+}
+
+.twentytwenty-after {
+	z-index: 10;
+}
+
+/* Main Handle */
+.twentytwenty-handle {
+	height: 38px;
+	width: 38px;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	margin-left: -22px;
+	margin-top: -22px;
+	border: 3px solid white !important;
+	-webkit-border-radius: 1000px;
+	-moz-border-radius: 1000px;
+	border-radius: 1000px;
+	-webkit-box-shadow: 0px 0px 12px rgba(51, 51, 51, 0.5);
+	-moz-box-shadow: 0px 0px 12px rgba(51, 51, 51, 0.5);
+	box-shadow: 0px 0px 12px rgba(51, 51, 51, 0.5);
+	z-index: 40;
+	cursor: all-scroll;
+}
+
+.twentytwenty-horizontal .twentytwenty-handle:before {
+	bottom: 50%;
+	margin-bottom: 22px;
+	-webkit-box-shadow: 0 3px 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	-moz-box-shadow: 0 3px 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	box-shadow: 0 3px 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+}
+
+.twentytwenty-horizontal .twentytwenty-handle:after {
+	top: 50%;
+	margin-top: 22px;
+	-webkit-box-shadow: 0 -3px 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	-moz-box-shadow: 0 -3px 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	box-shadow: 0 -3px 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+}
+
+.twentytwenty-vertical .twentytwenty-handle:before {
+	left: 50%;
+	margin-left: 22px;
+	-webkit-box-shadow: 3px 0 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	-moz-box-shadow: 3px 0 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	box-shadow: 3px 0 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+}
+
+.twentytwenty-vertical .twentytwenty-handle:after {
+	right: 50%;
+	margin-right: 22px;
+	-webkit-box-shadow: -3px 0 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	-moz-box-shadow: -3px 0 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+	box-shadow: -3px 0 0 white, 0px 0px 12px rgba(51, 51, 51, 0.5);
+}
+
+.twentytwenty-left-arrow {
+	border-right: 6px solid white !important;
+	left: 50%;
+	margin-left: -17px;
+}
+
+.twentytwenty-right-arrow {
+	border-left: 6px solid white !important;
+	right: 50%;
+	margin-right: -17px;
+}
+
+.twentytwenty-up-arrow {
+	border-bottom: 6px solid white !important;
+	top: 50%;
+	margin-top: -17px;
+}
+
+.twentytwenty-down-arrow {
+	border-top: 6px solid white !important;
+	bottom: 50%;
+	margin-bottom: -17px;
+}
+
+/* ==========================================================================
+   PixSwipr Container Styles
+   ========================================================================== */
+
+.pixswipr-twentytwenty-wrapper {
+	padding: 0 !important;
+}
+
+.pixswipr-twentytwenty-container {
+	position: relative;
+	height: 281px;
+	width: auto;
+	margin: 0 auto;
+}
+
+.pixswipr-twentytwenty-container:not([data-video-type]) {
+	position: relative;
+	max-width: unset !important;
+}
+
+.pixswipr-twentytwenty-container img {
+	position: absolute;
+	left: 0;
+	-webkit-transition: opacity 1s ease-in-out;
+	-moz-transition: opacity 1s ease-in-out;
+	-o-transition: opacity 1s ease-in-out;
+	transition: opacity 1s ease-in-out;
+	margin: 0;
+	width: 100%;
+}
+
+/* ==========================================================================
+   Design Style 1 - Diamond/Rotated Handle
+   ========================================================================== */
+
+.design-1 .twentytwenty-before-label::before,
+.design-1 .twentytwenty-after-label::before {
+	background: #f1f1f1;
+	color: #000;
+	font-size: 16px;
+	font-size: clamp(12px, 5cqw, 16px);
+	line-height: 1;
+	padding: 16px 30px;
+	text-transform: none;
+	border-radius: 25px;
+}
+
+.twentytwenty-horizontal .design-1 .twentytwenty-before-label::before,
+.twentytwenty-horizontal .design-1 .twentytwenty-after-label::before {
+	top: 60px;
+	padding: 16px 12px;
+	padding: clamp(10px, 5%, 16px) clamp(8px, calc(15% - 30px), 30px);
+	max-height: calc(100% - 45px);
+}
+
+.twentytwenty-horizontal .design-1 .twentytwenty-before-label::before {
+	left: 10px;
+	left: clamp(10px, calc(50% - 160px), 80px);
+	max-width: calc(50% - 4px - clamp(10px, calc(50% - 160px), 80px));
+}
+
+.twentytwenty-horizontal .design-1 .twentytwenty-after-label::before {
+	right: 10px;
+	right: clamp(10px, calc(50% - 160px), 80px);
+	max-width: calc(50% - 4px - clamp(10px, calc(50% - 160px), 80px));
+}
+
+.design-1 .twentytwenty-overlay .twentytwenty-before-label,
+.design-1 .twentytwenty-overlay .twentytwenty-after-label {
+	opacity: 1;
+}
+
+.design-1 .twentytwenty-handle {
+	height: 0;
+	width: 0;
+	border: 0 !important;
+	margin-left: 0;
+}
+
+.design-1 .twentytwenty-left-arrow {
+	border-right: 0 !important;
+	left: 0;
+	margin-left: 0;
+}
+
+.design-1 .twentytwenty-right-arrow {
+	border-left: 0 !important;
+	right: 0;
+	margin-right: 0;
+}
+
+.twentytwenty-horizontal .design-1 .twentytwenty-handle::before {
+	margin-bottom: 0px;
+}
+
+.twentytwenty-horizontal .design-1 .twentytwenty-handle::after {
+	margin-top: 0px;
+}
+
+.twentytwenty-vertical .design-1 .twentytwenty-handle {
+	margin-top: 0;
+}
+
+.twentytwenty-vertical .design-1 .twentytwenty-handle:after {
+	margin-right: 0;
+}
+
+.twentytwenty-vertical .design-1 .twentytwenty-handle:before {
+	margin-left: 0;
+}
+
+/* Diamond Handle Transform */
+.handle-trnasf {
+	width: 37px;
+	height: 37px;
+	border: 3px solid #fff;
+	margin-top: 0;
+	margin-left: -21px;
+	transform: rotate(45deg);
+}
+
+.twentytwenty-vertical .design-1 .handle-trnasf {
+	margin-top: -20px;
+}
+
+.twentytwenty-horizontal .design-1 .handle-trnasf {
+	margin-left: -22px;
+}
+
+.twentytwenty-wrapper.twentytwenty-horizontal .handle-trnasf::before {
+	position: absolute;
+	content: '';
+	top: 21px;
+	right: 21px;
+	border: 6px inset transparent;
+	border-right: 6px solid #fff;
+	transform: rotate(-45deg);
+}
+
+.twentytwenty-wrapper.twentytwenty-horizontal .handle-trnasf::after {
+	position: absolute;
+	content: '';
+	top: 4px;
+	right: 4px;
+	border: 6px inset transparent;
+	border-left: 6px solid #fff;
+	transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   Design Style 2 - Rectangular Handle 
+   ========================================================================== */
+
+.design-2 .twentytwenty-before-label::before {
+	background: #526F9B;
+}
+
+.design-2 .twentytwenty-after-label::before {
+	background: #205D00;
+}
+
+.design-2 .twentytwenty-before-label::before,
+.design-2 .twentytwenty-after-label::before {
+	font-size: 16px;
+	font-size: clamp(12px, 5cqw, 16px);
+	line-height: 1;
+	padding: 16px 30px;
+}
+
+.design-2 .twentytwenty-after-label::before {
+	border-radius: 50px 0px 0px 50px;
+	text-transform: uppercase;
+}
+
+.design-2 .twentytwenty-before-label::before {
+	border-radius: 0px 50px 50px 0px;
+	text-transform: uppercase;
+}
+
+.twentytwenty-horizontal .design-2 .twentytwenty-before-label::before,
+.twentytwenty-horizontal .design-2 .twentytwenty-after-label::before {
+	top: unset;
+	bottom: 45px !important;
+	padding: 16px 12px;
+	padding: clamp(10px, 5%, 16px) clamp(8px, calc(15% - 30px), 30px);
+	max-width: calc(50% - 4px);
+	max-height: calc(100% - 49px);
+}
+
+.twentytwenty-horizontal .design-2 .twentytwenty-before-label::before {
+	left: 0px;
+}
+
+.twentytwenty-horizontal .design-2 .twentytwenty-after-label::before {
+	right: 0px;
+}
+
+.twentytwenty-horizontal .design-2 .twentytwenty-before-label {
+	left: 0px;
+	padding: 0px;
+}
+
+.twentytwenty-horizontal .design-2 .twentytwenty-after-label {
+	right: 0px;
+	padding: 0px;
+}
+
+.twentytwenty-horizontal .design-2 .twentytwenty-handle::before {
+	bottom: 85%;
+}
+
+.twentytwenty-horizontal .design-2 .twentytwenty-handle::after {
+	top: 85%;
+}
+
+.design-2 .twentytwenty-overlay .twentytwenty-before-label,
+.design-2 .twentytwenty-overlay .twentytwenty-after-label {
+	opacity: 1;
+}
+
+.design-2 .twentytwenty-handle {
+	height: 120px !important;
+	width: 24px !important;
+	background: #fff;
+	margin-top: -63px !important;
+	margin-left: -15px !important;
+}
+
+.twentytwenty-vertical .design-2 .twentytwenty-handle:before,
+.twentytwenty-vertical .design-2 .twentytwenty-handle:after {
+	box-shadow: none !important;
+}
+
+.twentytwenty-vertical .design-2 .twentytwenty-down-arrow {
+	border-top: 6px solid #737373 !important;
+}
+
+.twentytwenty-vertical .design-2 .twentytwenty-up-arrow {
+	border-bottom: 6px solid #737373 !important;
+}
+
+.twentytwenty-vertical .design-2 .twentytwenty-handle {
+	height: 24px !important;
+	width: 120px !important;
+	background: #fff;
+	margin-top: -15px !important;
+	margin-left: -60px !important;
+}
+
+.design-2 .twentytwenty-left-arrow {
+	border-right: 6px solid #737373 !important;
+	left: 55%;
+}
+
+.design-2 .twentytwenty-right-arrow {
+	border-left: 6px solid #737373 !important;
+	right: 55%;
+}
+
+.twentytwenty-vertical .design-2 .twentytwenty-before-label::before,
+.twentytwenty-vertical .design-2 .twentytwenty-after-label::before {
+	border-radius: 50px;
+	text-transform: uppercase;
+}
+
+.twentytwenty-vertical .design-2 .twentytwenty-handle:after {
+	right: 50%;
+	margin-right: 60px;
+}
+
+.twentytwenty-vertical .design-2 .twentytwenty-handle:before {
+	left: 50%;
+	margin-left: 60px;
+}
+
+/* ==========================================================================
+   Design Style 3 - Large Circular Handle (Orange Accent)
+   ========================================================================== */
+
+.design-3 .twentytwenty-before-label::before {
+	background: #F36F02;
+}
+
+.design-3 .twentytwenty-after-label::before {
+	background: #ffffff;
+	color: #3d3d3d;
+}
+
+.design-3 .twentytwenty-before-label::before,
+.design-3 .twentytwenty-after-label::before {
+	font-size: 16px;
+	font-size: clamp(12px, 5cqw, 16px);
+	line-height: 1;
+	padding: 16px 30px;
+}
+
+.design-3 .twentytwenty-after-label::before {
+	border-radius: 50px 0px 0px 50px;
+	text-transform: uppercase;
+}
+
+.design-3 .twentytwenty-before-label::before {
+	border-radius: 0px 50px 50px 0px;
+	text-transform: uppercase;
+}
+
+.twentytwenty-horizontal .design-3 .twentytwenty-before-label::before,
+.twentytwenty-horizontal .design-3 .twentytwenty-after-label::before {
+	top: unset;
+	bottom: 45px !important;
+	padding: 16px 12px;
+	padding: clamp(10px, 5%, 16px) clamp(8px, calc(15% - 40px), 30px);
+	max-height: calc(100% - 49px);
+}
+
+.twentytwenty-horizontal .design-3 .twentytwenty-after-label::before {
+	right: 0px !important;
+	max-width: calc(50% - 4px);
+}
+
+.twentytwenty-horizontal .design-3 .twentytwenty-before-label {
+	left: 0px;
+	padding: 0px;
+}
+
+.twentytwenty-horizontal .design-3 .twentytwenty-after-label {
+	right: 0px;
+	padding: 0px;
+}
+
+.twentytwenty-horizontal .design-3 .twentytwenty-handle::before {
+	margin-bottom: 45px;
+}
+
+.twentytwenty-horizontal .design-3 .twentytwenty-handle::after {
+	margin-top: 46px;
+}
+
+.design-3 .twentytwenty-overlay .twentytwenty-before-label,
+.design-3 .twentytwenty-overlay .twentytwenty-after-label {
+	opacity: 1;
+}
+
+.design-3 .twentytwenty-handle {
+	height: 85px !important;
+	width: 85px !important;
+	margin-top: -44px;
+	margin-left: -45px;
+}
+
+.twentytwenty-vertical .design-3 .twentytwenty-handle:before {
+	left: 77%;
+}
+
+.twentytwenty-vertical .design-3 .twentytwenty-handle:after {
+	right: 74%;
+}
+
+.twentytwenty-vertical .design-3 .twentytwenty-down-arrow {
+	border-top: 6px solid #fff;
+}
+
+.twentytwenty-vertical .design-3 .twentytwenty-up-arrow {
+	border-bottom: 6px solid #fff;
+}
+
+.twentytwenty-vertical .design-3 .twentytwenty-before-label::before,
+.twentytwenty-vertical .design-3 .twentytwenty-after-label::before {
+	border-radius: 50px;
+	text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Slider Info Styles
+   ========================================================================== */
+
+.pixswipr-slider-info .pixswipr-slider-title {
+	margin: 20px 0 15px 0;
+	font-size: 26px;
+	padding: 0;
+}
+
+.pixswipr-slider-info .pixswipr-slider-description {
+	font-size: 15px;
+}
+
+/* ==========================================================================
+   Fullscreen Popup
+   ========================================================================== */
+
+.pixswipr-popup-preview {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	text-align: center;
+	z-index: 999999;
+}
+
+.pixswipr-popup-preview-content {
+	width: 100%;
+	overflow: auto;
+	background: rgba(0, 0, 0, 0.945);
+	color: #000;
+	position: relative;
+	box-sizing: border-box;
+	border-radius: 0;
+	height: 100%;
+}
+
+#pixswipr-popup-wrap {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+}
+
+.pixswipr-popup-preview .close {
+	position: absolute;
+	right: 0;
+	top: 0;
+	display: block;
+	padding: 25px;
+	line-height: 0;
+	color: #fff;
+	cursor: pointer;
+	transition: 0.5s;
+	z-index: 2;
+}
+
+.pixswipr-popup-preview .close:hover {
+	color: #ff1212;
+}
+
+#pixswipr-popup-wrap .pixswipr-twentytwenty-container {
+	margin: 0 auto;
+}
+
+/* Fullscreen Button */
+.pixswipr-twentytwenty-container .popup-button {
+	position: absolute;
+	right: 10px;
+	bottom: 10px;
+	height: 24px;
+	background-color: #fff;
+	z-index: 999;
+	padding: 5px;
+	border-radius: 5px;
+	width: 24px;
+	cursor: pointer;
+}
+
+.pixswipr-twentytwenty-container .popup-button img {
+	height: 25px;
+	width: 25px;
+	display: block;
+	margin-top: 5px;
+	margin-left: 5px;
+}
+
+.pixswipr-twentytwenty-container .popup-button:focus {
+	outline: 0 !important;
+}
+
+/* ==========================================================================
+   Preloader
+   ========================================================================== */
+
+.pixswipr-preloader {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #fff;
+	z-index: 9999;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.pixswipr-preloader-img {
+	border: 5px solid #f3f3f3;
+	border-top: 5px solid #3498db;
+	border-radius: 50%;
+	width: 50px;
+	height: 50px;
+	animation: pixswipr-spin 2s linear infinite;
+}
+
+@keyframes pixswipr-spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+div#pixswipr-popup-wrap .pixswipr-preloader {
+	display: none;
+}
+
+/* Image Link Feature */
+.pixswipr-image-link-enabled .twentytwenty-overlay:hover {
+	cursor: pointer;
+}
+
+/* ==========================================================================
+   Responsive Styles
+   ========================================================================== */
+
+/* Vertical labels fix */
+.twentytwenty-vertical .twentytwenty-before-label:before,
+.twentytwenty-vertical .twentytwenty-after-label:before {
+	width: 120px !important;
+	left: 0 !important;
+	right: 0 !important;
+	margin: 0 auto !important;
+	max-width: calc(100% - 68px);
+	max-height: calc(50% - 46px);
+	max-height: max(18px, calc(50% - 46px));
+}
+
+.twentytwenty-vertical .default .twentytwenty-before-label:before,
+.twentytwenty-vertical .default .twentytwenty-after-label:before {
+	padding: 10px 0 !important;
+	margin-left: -45px;
+}
+
+/* ==========================================================================
+   Slider Info Styling
+   ========================================================================== */
+
+.pixswipr-slider-outer {
+	display: block;
+	width: 100%;
+}
+
+.pixswipr-slider-info {
+	text-align: center;
+}
+
+.pixswipr-slider-info-top {
+	margin-top: 0;
+	margin-bottom: 20px;
+}
+
+.pixswipr-slider-info-bottom {
+	margin-top: 15px;
+}
+
+.pixswipr-slider-title {
+	font-size: 22px;
+	font-weight: 600;
+	color: #333;
+	margin: 0 0 10px 0;
+	line-height: 1.4;
+}
+
+.pixswipr-slider-description {
+	font-size: 15px;
+	color: #666;
+	line-height: 1.6;
+	margin: 0;
+}
+
+.pixswipr-slider-btn-wrap {
+	margin-top: 15px;
+}
+
+.pixswipr-slider-readmore {
+	display: inline-block;
+	padding: 12px 28px;
+	background: #ec3130;
+	color: #fff;
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 500;
+	border-radius: 6px;
+	transition: all 0.3s ease;
+	border: none;
+	cursor: pointer;
+}
+
+.pixswipr-slider-readmore:hover {
+	background: #c72726;
+	color: #fff;
+	text-decoration: none;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(236, 49, 48, 0.3);
+}
+
+/* ==========================================================================
+   Fullscreen Popup Styles
+   ========================================================================== */
+
+/* Fullscreen Button - appears on slider */
+:where(.pixswipr-slider-outer) .popup-button {
+	position: absolute;
+	bottom: 10px;
+	right: 10px;
+	width: 36px;
+	height: 36px;
+	background: rgba(255, 255, 255, 0.9);
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	z-index: 99;
+	transition: all 0.2s ease;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+:where(.pixswipr-slider-outer) .popup-button:hover {
+	background: #fff;
+	transform: scale(1.05);
+}
+
+:where(.pixswipr-slider-outer) .popup-button svg {
+	width: 18px;
+	height: 18px;
+}
+
+:where(.pixswipr-slider-outer) .popup-button svg path:last-child {
+	fill: #333;
+}
+
+:where(.pixswipr-slider-outer) .popup-button img {
+	width: 18px;
+	height: 18px;
+}
+
+/* Fullscreen Popup Overlay - covers entire screen */
+.pixswipr-popup-preview {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 100vw !important;
+	height: 100vh !important;
+	background: rgba(0, 0, 0, 0.95) !important;
+	z-index: 999999 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	box-sizing: border-box !important;
+}
+
+/* Popup Content Wrapper */
+.pixswipr-popup-preview-content {
+	position: relative;
+	width: calc(100% - 80px);
+	max-width: 1200px;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+/* Close Button */
+.pixswipr-popup-preview .close {
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	box-sizing: border-box;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	font-size: 24px;
+	line-height: 1;
+	color: #fff;
+	cursor: pointer;
+	z-index: 1000001;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 50%;
+	transition: all 0.2s ease;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pixswipr-popup-preview .close:hover {
+	background: rgba(255, 255, 255, 0.2);
+	transform: scale(1.1);
+}
+
+/* Popup Content Container */
+#pixswipr-popup-wrap {
+	width: 100%;
+	max-height: 85vh;
+	overflow: visible;
+}
+
+#pixswipr-popup-wrap .pixswipr-twentytwenty-wrapper {
+	width: 100%;
+}
+
+#pixswipr-popup-wrap .pixswipr-twentytwenty-container {
+	width: 100% !important;
+}
+
+/*
+ * The cap has to agree with what pixswiprFitFullscreen() reserves, or the two
+ * fight: the fit sizes the box from the image's real aspect while an
+ * unrelated cap squashes the height, and object-fit then letterboxes the
+ * picture inside a wrong-shaped box. Matching them means width and height
+ * describe the same rectangle. It stays as a cap so the layout is still sane
+ * if the JS never runs.
+ */
+#pixswipr-popup-wrap .pixswipr-twentytwenty-container img {
+	max-height: calc(100vh - 80px);
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+
+/* The second picture still crops or fits into that box. */
+#pixswipr-popup-wrap .pixswipr-aspect-crop .pixswipr-clip-layer--after img,
+#pixswipr-popup-wrap .pixswipr-aspect-fit .pixswipr-clip-layer--after img {
+	max-height: none;
+	height: 100%;
+}
+
+#pixswipr-popup-wrap .pixswipr-aspect-crop .pixswipr-clip-layer--after img {
+	object-fit: cover;
+}
+
+/* Hide slider info in popup */
+#pixswipr-popup-wrap .pixswipr-slider-info {
+	display: none !important;
+}
+
+/* Hide the fullscreen button inside the popup */
+#pixswipr-popup-wrap .popup-button {
+	display: none !important;
+}
+
+/* Responsive popup adjustments */
+@media (max-width: 768px) {
+	.pixswipr-popup-preview-content {
+		width: 95%;
+		max-height: 90vh;
+	}
+
+	/* Above the slider, which starts 40px down at the earliest. */
+	.pixswipr-popup-preview .close {
+		top: 4px;
+		right: 15px;
+		width: 35px;
+		height: 35px;
+		font-size: 20px;
+	}
+
+	:where(.pixswipr-slider-outer) .popup-button {
+		width: 32px;
+		height: 32px;
+		bottom: 8px;
+		right: 8px;
+	}
+
+	:where(.pixswipr-slider-outer) .popup-button svg {
+		width: 16px;
+		height: 16px;
+	}
+}
+
+/* Prevent body scroll when popup is open */
+body.pixswipr-popup-open {
+	overflow: hidden !important;
+}
+/* Inline button spinner (fullscreen popup loading state) */
+.pixswipr-btn-spinner {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	border: 2px solid rgba(128, 128, 128, 0.35);
+	border-top-color: currentColor;
+	border-radius: 50%;
+	animation: pixswipr-spin 0.7s linear infinite;
+	vertical-align: middle;
+}
+
+/* ==========================================================================
+   Gallery grids (basic + filterable)
+   ========================================================================== */
+
+.pixswipr-gallery {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	margin: 0 0 24px;
+}
+
+.pixswipr-gallery.columns-2 {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.pixswipr-gallery.columns-3 {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.pixswipr-gallery.columns-4 {
+	grid-template-columns: repeat(4, 1fr);
+}
+
+.pixswipr-gallery-item {
+	min-width: 0;
+}
+
+/* Gallery items are compact: reset the standalone slider spacing. */
+.pixswipr-gallery-item .pixswipr-slider-info .pixswipr-slider-title {
+	margin-top: 12px;
+	font-size: 18px;
+}
+
+/* show_info="false" (the default) hides per-slider info inside galleries. */
+.pixswipr-gallery--hide-info .pixswipr-slider-info {
+	display: none;
+}
+
+@media (max-width: 900px) {
+	.pixswipr-gallery.columns-3,
+	.pixswipr-gallery.columns-4 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	.pixswipr-gallery,
+	.pixswipr-gallery.columns-2,
+	.pixswipr-gallery.columns-3,
+	.pixswipr-gallery.columns-4 {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Keyboard focus on the drag handle */
+.twentytwenty-handle:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Image link affordance
+
+   A linked side has to look clickable, or visitors never discover it.
+   ========================================================================== */
+
+.pixswipr-image-link-enabled {
+	cursor: pointer;
+}
+
+/* The handle is for dragging, not following a link. */
+.pixswipr-image-link-enabled .twentytwenty-handle {
+	cursor: all-scroll;
+}
+
+.pixswipr-link-badge {
+	position: absolute;
+	bottom: 12px;
+	z-index: 34;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	box-sizing: border-box;
+	max-width: min(46%, calc(50% - 14px));
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: rgba(38, 46, 51, 0.82);
+	color: #fff;
+	font-size: 12px;
+	line-height: 1.3;
+	text-decoration: none;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(4px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pixswipr-link-badge--before { left: 12px; }
+.pixswipr-link-badge--after { right: 12px; }
+
+.pixswipr-link-badge svg {
+	flex: 0 0 auto;
+	width: 12px;
+	height: 12px;
+}
+
+.pixswipr-link-badge__text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pixswipr-image-link-enabled:hover .pixswipr-link-badge,
+.pixswipr-image-link-enabled:focus-within .pixswipr-link-badge {
+	opacity: 1;
+	transform: none;
+}
+
+/* Touch devices get no hover, so show them from the start. */
+@media (hover: none) {
+	.pixswipr-link-badge {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pixswipr-link-badge {
+		transition: none;
+	}
+}
+
+/* Clear the fullscreen button, which shares the bottom-right corner, and the
+   badge on the other side. Fullscreen itself has no such button. */
+.pixswipr-link-badge--offset {
+	right: 58px;
+	max-width: min(46%, calc(50% - 60px));
+}
+
+#pixswipr-popup-wrap .pixswipr-link-badge--offset {
+	right: 12px;
+	max-width: min(46%, calc(50% - 14px));
+}
+
+/* ==========================================================================
+   Labels outside the image
+   ========================================================================== */
+
+/* The container clips its overflow, so an "outside" label cannot be the
+   overlay's pseudo-element escaping downwards — it is its own strip under
+   the slider, and the JS overlay pair is switched off when this is on. */
+.pixswipr-label-strip {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 10px;
+	font-size: 14px;
+	line-height: 1.4;
+	color: inherit;
+}
+
+.pixswipr-label-strip__before,
+.pixswipr-label-strip__after {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.pixswipr-label-strip__before {
+	text-align: left;
+}
+
+.pixswipr-label-strip__after {
+	text-align: right;
+}
+
+/* The slider does not mirror in a right to left page, so neither does this. */
+[dir="rtl"] .pixswipr-label-strip {
+	flex-direction: row-reverse;
+}
+
+/* The fullscreen popup is dark and sets black text. */
+#pixswipr-popup-wrap .pixswipr-label-strip {
+	color: #fff;
+}
+
+/* Vertical sliders read top-to-bottom, so the pair stacks to match. */
+.pixswipr-labels-outside[data-orientation="vertical"] + .pixswipr-label-strip,
+.pixswipr-twentytwenty-wrapper > .twentytwenty-vertical + .pixswipr-label-strip,
+.pixswipr-labels-vertical > .pixswipr-label-strip {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+}
+
+.pixswipr-labels-outside[data-orientation="vertical"] + .pixswipr-label-strip > span,
+.pixswipr-twentytwenty-wrapper > .twentytwenty-vertical + .pixswipr-label-strip > span,
+.pixswipr-labels-vertical > .pixswipr-label-strip > span {
+	text-align: start;
+}
+
+/* Labels over the image need room beside the handle. A slider that is too
+   narrow for that moves them into the strip by itself. The wrapper can be the
+   container because its images are absolutely positioned: there is no content
+   width to lose. A browser without container queries keeps them on the image. */
+.pixswipr-labels-auto {
+	container: pixswipr-slider / inline-size;
+}
+
+.pixswipr-labels-auto > .pixswipr-label-strip {
+	display: none;
+	font-size: clamp(10px, 7cqw, 14px);
+}
+
+.pixswipr-labels-auto > .pixswipr-label-strip > span {
+	max-width: calc(50% - 6px);
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+
+.pixswipr-labels-vertical.pixswipr-labels-auto > .pixswipr-label-strip > span {
+	max-width: 100%;
+}
+
+@container pixswipr-slider (max-width: 319.98px) {
+
+	.pixswipr-labels-long .twentytwenty-before-label,
+	.pixswipr-labels-long .twentytwenty-after-label {
+		display: none;
+	}
+
+	.pixswipr-labels-long > .pixswipr-label-strip {
+		display: flex;
+	}
+}
+
+@container pixswipr-slider (max-width: 279.98px) {
+
+	.pixswipr-labels-vertical .twentytwenty-before-label,
+	.pixswipr-labels-vertical .twentytwenty-after-label {
+		display: none;
+	}
+
+	.pixswipr-labels-vertical.pixswipr-labels-auto > .pixswipr-label-strip {
+		display: flex;
+	}
+}
+
+@container pixswipr-slider (max-width: 239.98px) {
+
+	.pixswipr-labels-auto .twentytwenty-before-label,
+	.pixswipr-labels-auto .twentytwenty-after-label {
+		display: none;
+	}
+
+	.pixswipr-labels-auto > .pixswipr-label-strip {
+		display: flex;
+	}
+}
+
+/* ==========================================================================
+   Clip layers
+   ========================================================================== */
+
+/*
+ * The wipe clips these layers, not the images. They fill the container, so
+ * inset percentages are container-relative.
+ */
+.pixswipr-clip-layer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.pixswipr-clip-layer--before {
+	z-index: 20;
+}
+
+.pixswipr-clip-layer--after {
+	z-index: 10;
+}
+
+/* ==========================================================================
+   Mismatched image shapes
+   ========================================================================== */
+
+/*
+ * The before image drives the container's size and the after image conforms
+ * to the box it establishes. Crop is the default because a comparison needs
+ * the two pictures to occupy the same area.
+ */
+.pixswipr-aspect-crop .pixswipr-clip-layer--after img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* Fit keeps every pixel of both and accepts the bars. */
+.pixswipr-aspect-fit .pixswipr-clip-layer--after img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center;
+	background: var(--pixswipr-aspect-letterbox, #000);
+}
+
+/* Editor previews run no script, and the script is what sizes the slider and
+   takes the preloader away. There the picture sizes it. The box weighs no more
+   than the 281px it replaces, so a height set on the slider still wins. */
+.editor-styles-wrapper :where(.pixswipr-twentytwenty-container:not([data-video-type])) {
+	height: auto;
+	overflow: hidden;
+}
+
+.editor-styles-wrapper .pixswipr-clip-layer--before,
+.editor-styles-wrapper .pixswipr-clip-layer--before img,
+.editor-styles-wrapper .pixswipr-twentytwenty-container > .pixswipr-before-image {
+	position: relative;
+	display: block;
+	height: auto;
+}
+
+.editor-styles-wrapper .pixswipr-preloader {
+	display: none;
+}
+
+/* ==========================================================================
+   Fullscreen popup — sizing
+   ========================================================================== */
+
+/*
+ * Themes commonly cap generic content widths, and this panel was inheriting
+ * one (Kadence pins it to 1200px), which left the backdrop looking like a
+ * misaligned box rather than a full-screen overlay. Say none explicitly.
+ */
+.pixswipr-popup-preview-content {
+	max-width: none;
+	padding: 0;
+	margin: 0;
+}
+
+#pixswipr-popup-wrap {
+	align-items: center;
+	padding: 40px 20px;
+	box-sizing: border-box;
+}
+
+/* The slider carries its own width setting; in fullscreen the viewport is the
+   constraint, so JS recomputes the cap and this keeps it centred. */
+#pixswipr-popup-wrap .pixswipr-slider-outer,
+#pixswipr-popup-wrap .pixswipr-twentytwenty-wrapper {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* The panel is the full viewport; let it centre the slider directly rather
+   than relying on the inner wrap resolving height:100% — that was collapsing
+   to its content height and pinning the picture to the top of the screen. */
+.pixswipr-popup-preview-content {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#pixswipr-popup-wrap {
+	height: auto;
+	max-height: 100%;
+	margin: auto;
+}
+

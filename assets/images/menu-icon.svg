@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" role="img" aria-label="PixSwipr"><path fill="#ffffff" fill-rule="evenodd" d="M48 24 H208 Q240 24 240 56 V200 Q240 232 208 232 H48 Q16 232 16 200 V56 Q16 24 48 24 Z M121 44 H135 V95 A34 34 0 0 1 135 161 V212 H121 V161 A34 34 0 0 1 121 95 Z M184 56 a22 22 0 1 0 0.1 0 Z"/></svg>
+<!--
+  Solid app tile with the glyph knocked out, one path via fill-rule=evenodd:
+  the same construction (and the same tile geometry) as PixMapr's menu icon,
+  so the family reads as a set in the admin menu. Sub-paths: the rounded
+  tile; the divider slot merged with its round drag handle as a single
+  keyhole cutout (merged because two overlapping evenodd holes would refill
+  where they cross); the sun. Filled #ffffff: WordPress dims the icon at
+  rest and shows it full-strength when current. ASCII only in this file: it
+  ships base64-encoded in a data: URI with no charset, so a multibyte
+  character breaks the SVG parse and blanks the icon.
+-->
